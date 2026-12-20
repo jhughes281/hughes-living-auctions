@@ -423,6 +423,9 @@
   var sHint   = document.getElementById('minHint');
   var sCost   = document.getElementById('protectCost');
   var sTotal  = document.getElementById('sheetTotal');
+  /* sTax was read in paintTotals() without ever being declared, which threw
+     before showModal() and stopped the bid sheet opening at all. */
+  var sTax    = document.getElementById('sheetTax');
   var sSubmit = document.getElementById('sheetSubmit');
   var current = null, returnTo = null;
   /* One idempotency key per opening of the sheet, reused across retries. A
