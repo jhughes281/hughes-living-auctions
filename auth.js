@@ -36,6 +36,15 @@
     '      <button type="button" class="authmode__btn" id="hlaModeIn"  aria-pressed="true">Sign in</button>',
     '      <button type="button" class="authmode__btn" id="hlaModeReg" aria-pressed="false">Create a paddle</button>',
     '    </div>',
+    '    <div class="field" id="hlaNameField" hidden>',
+    '      <label for="hlaName">Full name</label>',
+    '      <input type="text" id="hlaName" autocomplete="name" placeholder="As it appears on your photo ID">',
+    '    </div>',
+    '    <div class="field" id="hlaPhoneField" hidden>',
+    '      <label for="hlaPhone">Mobile number</label>',
+    '      <input type="tel" id="hlaPhone" autocomplete="tel" inputmode="tel" placeholder="713 555 0100">',
+    '      <p class="hint">Only used to arrange pickup of lots you win.</p>',
+    '    </div>',
     '    <div class="field">',
     '      <label for="hlaEmail">Email</label>',
     '      <input type="email" id="hlaEmail" autocomplete="email" inputmode="email" placeholder="you@example.com" required>',
@@ -150,6 +159,10 @@
     el.alt    = document.getElementById('hlaAuthAlt');
     el.modeIn = document.getElementById('hlaModeIn');
     el.modeReg= document.getElementById('hlaModeReg');
+    el.name   = document.getElementById('hlaName');
+    el.phone  = document.getElementById('hlaPhone');
+    el.nameField  = document.getElementById('hlaNameField');
+    el.phoneField = document.getElementById('hlaPhoneField');
 
     document.getElementById('hlaAuthClose').addEventListener('click', close);
     el.dialog.addEventListener('click', function (e) { if (e.target === el.dialog) close(); });
@@ -172,8 +185,12 @@
       ? 'At least six characters. You will use this to bid.'
       : 'The password you bid with.';
     el.alt.hidden = reg || !API.canSignIn;
-    el.fine.textContent = reg
-      ? 'A paddle number is issued the moment the account is made. No email is sent.'
+    el.nameField.hidden = !reg;
+    el.phoneField.hidden = !reg;
+    el.fine.innerHTML = reg
+      ? 'A paddle number is issued the moment the account is made. By creating a paddle you ' +
+        'agree to the <a href="terms.html">terms of sale</a>: bids are commitments, a 10% ' +
+        'buyer\u2019s premium applies, and handing back a won lot carries a fee.'
       : 'No email is sent when you sign in with a password.';
     el.err.textContent = '';
   }
@@ -195,6 +212,12 @@
     e.preventDefault();
     var email = (el.email.value || '').trim();
     var pass  = el.pass.value || '';
+    var fullName = (el.name.value || '').trim();
+    var phone    = (el.phone.value || '').trim();
+    if (mode === 'register') {
+      if (fullName.length < 3) { el.err.textContent = 'Enter your full name, as on your photo ID.'; el.name.focus(); return; }
+      if (phone.replace(/\D/g, '').length < 10) { el.err.textContent = 'Enter a mobile number we can reach you on for pickup.'; el.phone.focus(); return; }
+    }
     if (!email) { el.err.textContent = 'Enter your email address.'; el.email.focus(); return; }
     if (!pass) {
       el.err.textContent = mode === 'register'
@@ -207,7 +230,7 @@
     el.err.textContent = '';
 
     var run = mode === 'register'
-      ? API.register(email, pass).then(function (r) {
+      ? API.register(email, pass, { fullName: fullName, phone: phone }).then(function (r) {
           if (r && r.needsConfirmation) {
             el.fine.textContent = 'Paddle created. Confirm ' + r.email + ', then sign in.';
             el.submit.textContent = 'Check your email';

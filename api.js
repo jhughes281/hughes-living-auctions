@@ -34,10 +34,30 @@
   /* Mirrors sales_tax_bps() and tax_cents() from 0009_sales_tax.sql. Same rule
      as the increments above: the rate changes in SQL first and here second. */
   var TAX_BPS = 825;
-  /* Mirrors settlement_days() in 0010. */
-  var SETTLE_DAYS = 4;
+  /* Mirrors 0014_premium_fees_returns.sql: the buyer's premium, the window to
+     pay and collect, the cancellation/relist fee and the return window. */
+  var PREMIUM_BPS    = 1000;
+  var SETTLE_DAYS    = 7;
+  var RELIST_FEE_BPS = 500;
+  var RELIST_FEE_MIN = 100;
+  var RETURN_DAYS    = 7;
   function taxCents(amount) {
     return Math.floor((amount * TAX_BPS / 10000) + 0.5);
+  }
+  function premiumCents(amount) {
+    return Math.floor((amount * PREMIUM_BPS / 10000) + 0.5);
+  }
+  function relistFeeCents(hammer) {
+    return Math.max(RELIST_FEE_MIN, Math.floor((hammer * RELIST_FEE_BPS / 10000) + 0.5));
+  }
+  /* Mirrors lot_total_cents(): the premium is part of the price, so tax is on
+     hammer plus premium. Protection is left untaxed. */
+  function totalCents(hammer, protection) {
+    var premium = premiumCents(hammer);
+    var prot = protection ? protectionCents(hammer) : 0;
+    var tax = taxCents(hammer + premium);
+    return { hammer: hammer, premium: premium, protection: prot, tax: tax,
+             total: hammer + premium + prot + tax };
   }
   function protectionCents(amount) {
     return Math.max(800, Math.ceil(amount * 0.06));
@@ -143,6 +163,9 @@
       lotImages: function () { return Promise.resolve([]); },
       declineLot: function () { return Promise.reject(AuctionError('Not in the demonstration build.')); },
       myStanding: function () { return Promise.resolve(null); },
+      myFees:     function () { return Promise.resolve([]); },
+      myReturns:  function () { return Promise.resolve([]); },
+      requestReturn: function () { return Promise.reject(AuctionError('Not in the demonstration build.')); },
       settleLot:  function () { return Promise.reject(AuctionError('Not in the demonstration build.')); },
 
       placeBid: function (lotNo, maxCents, protection) {
@@ -280,6 +303,9 @@
       lotImages: function () { return Promise.resolve([]); },
       declineLot: function () { return Promise.reject(AuctionError('Not in the demonstration build.')); },
       myStanding: function () { return Promise.resolve(null); },
+      myFees:     function () { return Promise.resolve([]); },
+      myReturns:  function () { return Promise.resolve([]); },
+      requestReturn: function () { return Promise.reject(AuctionError('Not in the demonstration build.')); },
       settleLot:  function () { return Promise.reject(AuctionError('Not in the demonstration build.')); },
 
       signIn: function (email /*, password: dev server is passwordless */) {
@@ -396,6 +422,10 @@
       'pallet', 'found', 'fixed', 'still', 'retail_cents', 'opening_cents',
       'buy_now_cents', 'opens_at', 'ends_at', 'extension_count',
       'current_price_cents', 'bid_count', 'sold',
+      /* Settlement state (0010). The paddle page draws the pickup deadline and
+         the hand-back button from these; they were granted to the browser but
+         never asked for, so that line never appeared. */
+      'settle_by', 'settled_at', 'declined_at', 'forfeited_at',
       'width_in', 'depth_in', 'height_in', 'room', 'style', 'brand', 'material'
     ].join(',');
 
@@ -403,6 +433,16 @@
        for does not exist yet), ask again without that column rather than show
        an empty sale. The page already treats a missing `sold` as unknown. */
     var cols = PUBLIC_COLS;
+    /* A paddle that owes a fee is refused by a trigger on bids (0014). The
+       hint carries the amount, so say that rather than the bare refusal. */
+    function bidError(err) {
+      if (/unpaid fees/i.test(err.message || '')) {
+        return AuctionError((err.hint || 'This paddle has unpaid fees.') +
+                            ' See your paddle page.', 'FEES');
+      }
+      return AuctionError(err.message, err.code);
+    }
+
     function fetchLots() {
       return client().then(function (c) {
         return c.from('lots').select(cols)
@@ -485,9 +525,14 @@
          confirmation is off, and no session when it is on — in which case the
          account exists but cannot bid until the address is confirmed. Report
          which happened rather than pretending both are success. */
-      register: function (email, password) {
+      register: function (email, password, profile) {
+        profile = profile || {};
         return client().then(function (c) {
-          return c.auth.signUp({ email: email, password: password });
+          /* Name and phone ride in the signup metadata; handle_new_user()
+             (0014) copies them onto the bidder row, where only the office
+             functions can read them. */
+          return c.auth.signUp({ email: email, password: password,
+            options: { data: { full_name: profile.fullName || '', phone: profile.phone || '' } } });
         }).then(function (r) {
           if (r.error) {
             var m = r.error.message || '';
@@ -558,7 +603,7 @@
             p_lot_no: lotNo, p_max_cents: maxCents,
             p_protection: !!protection, p_idempotency_key: key || null });
         }).then(function (r) {
-          if (r.error) throw AuctionError(r.error.message, r.error.code);
+          if (r.error) throw bidError(r.error);
           return r.data;
         });
       },
@@ -567,7 +612,7 @@
           return c.rpc('buy_now', {
             p_lot_no: lotNo, p_protection: !!protection, p_idempotency_key: key || null });
         }).then(function (r) {
-          if (r.error) throw AuctionError(r.error.message, r.error.code);
+          if (r.error) throw bidError(r.error);
           return r.data;
         });
       },
@@ -657,9 +702,8 @@
               if (/already settled/i.test(m)) {
                 throw AuctionError('That lot has already been collected.');
               }
-              if (/no walk-aways left/i.test(m)) {
-                throw AuctionError('You have used all your walk-aways, so this lot needs to be ' +
-                                   'paid for and collected. Missing it will suspend your paddle.');
+              if (/already been relisted/i.test(m)) {
+                throw AuctionError('That lot has already gone back into the auction.');
               }
               throw AuctionError(m);
             }
@@ -667,7 +711,7 @@
           });
       },
 
-      /* Your walk-aways and paid lots, from my_standing() in 0012. The
+      /* Paid lots, walk-aways and fees due, from my_standing() in 0014. The
          database does the counting; this only shows it. */
       myStanding: function () {
         return client().then(function (c) { return c.rpc('my_standing'); })
@@ -678,6 +722,67 @@
             }
             return (r.data && r.data[0]) || null;
           });
+      },
+
+      /* Your own fees and the lot each is for (0014). */
+      myFees: function () {
+        return client().then(function (c) { return c.rpc('my_fees'); })
+          .then(function (r) {
+            if (r.error) { console.warn('my_fees unavailable (' + r.error.message + ')'); return []; }
+            return r.data || [];
+          });
+      },
+      /* Return state on lots you have collected, and the day each window ends. */
+      myReturns: function () {
+        return client().then(function (c) { return c.rpc('my_returns'); })
+          .then(function (r) {
+            if (r.error) { console.warn('my_returns unavailable (' + r.error.message + ')'); return []; }
+            return r.data || [];
+          });
+      },
+      /* Ask to bring a collected lot back. The database checks the window, the
+         grade and that the lot is yours. */
+      requestReturn: function (lotNo, reason) {
+        return client().then(function (c) {
+          return c.rpc('request_return', { p_lot_no: lotNo, p_reason: reason });
+        }).then(function (r) {
+          if (r.error) {
+            var m = r.error.message || '';
+            if (/not yours to return/i.test(m)) throw AuctionError('That lot is not yours to return.');
+            if (/window .* has closed/i.test(m)) throw AuctionError('The seven-day return window on that lot has closed.');
+            if (/grade D/i.test(m)) throw AuctionError('Grade D lots are sold as parts and cannot be returned.');
+            if (/needs a reason/i.test(m)) throw AuctionError('Tell us what is wrong with it.');
+            throw AuctionError(m);
+          }
+          return r.data;
+        });
+      },
+
+      /* Office: open fees, closing one (paid or waived), the returns queue and
+         resolving a return, and suspending by hand. All gated on is_staff in
+         the database. */
+      staffFees: function () {
+        return client().then(function (c) { return c.rpc('staff_fees'); })
+          .then(function (r) { if (r.error) throw AuctionError(r.error.message); return r.data || []; });
+      },
+      closeFee: function (feeId, waive) {
+        return client().then(function (c) {
+          return c.rpc('staff_close_fee', { p_fee_id: feeId, p_waive: !!waive });
+        }).then(function (r) { if (r.error) throw AuctionError(r.error.message); return r.data; });
+      },
+      staffReturns: function () {
+        return client().then(function (c) { return c.rpc('staff_returns'); })
+          .then(function (r) { if (r.error) throw AuctionError(r.error.message); return r.data || []; });
+      },
+      resolveReturn: function (lotNo, accept) {
+        return client().then(function (c) {
+          return c.rpc('staff_resolve_return', { p_lot_no: lotNo, p_accept: !!accept });
+        }).then(function (r) { if (r.error) throw AuctionError(r.error.message); return r.data; });
+      },
+      suspendBidder: function (paddle, reason) {
+        return client().then(function (c) {
+          return c.rpc('staff_suspend_bidder', { p_paddle: paddle, p_reason: reason });
+        }).then(function (r) { if (r.error) throw AuctionError(r.error.message); return r.data; });
       },
 
       /* Office: mark a lot collected. Gated on is_staff in the database. */
@@ -785,7 +890,14 @@
   backend.incrementCents  = incrementCents;
   backend.protectionCents = protectionCents;
   backend.taxCents        = taxCents;
-  backend.taxRate         = TAX_BPS / 100;   /* 8.25, for display */
+  backend.premiumCents    = premiumCents;
+  backend.relistFeeCents  = relistFeeCents;
+  backend.totalCents      = totalCents;
+  backend.taxRate         = TAX_BPS / 100;       /* 8.25, for display */
+  backend.premiumRate     = PREMIUM_BPS / 100;   /* 10 */
+  backend.relistFeeRate   = RELIST_FEE_BPS / 100;/* 5 */
+  backend.relistFeeMin    = RELIST_FEE_MIN;      /* cents */
   backend.settlementDays  = SETTLE_DAYS;
+  backend.returnDays      = RETURN_DAYS;
   global.HLA_API = backend;
 })(window);

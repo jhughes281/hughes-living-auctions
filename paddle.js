@@ -10,7 +10,10 @@
   var AUTH = window.HLA_AUTH;
   var host = document.getElementById('posHost');
   var lotsByNo = {};
-  var standing = null;   /* my_standing(): walk-aways left, paid lots, gold */
+  var standing = null;   /* my_standing(): paid lots, walk-aways, fees due (0014) */
+  var fees = [];         /* my_fees(): each fee and the lot it is for */
+  var returns = {};      /* my_returns(), keyed by lot_no */
+  function money2(c) { return '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
   function money(c) { return '$' + Math.round(c / 100).toLocaleString('en-US'); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
@@ -30,55 +33,82 @@
      not a number this page invents. */
   function settlementLine(l, owed, won) {
     if (!won) return '';
-    if (l.settled_at)  return '<span class="pos__settle is-done">Collected</span>';
+    if (l.settled_at)  return '<span class="pos__settle is-done">Collected</span>' + returnLine(l);
     if (l.declined_at) return '<span class="pos__settle is-back">Handed back &mdash; relisting</span>';
+    if (l.forfeited_at) return '<span class="pos__settle is-back">Not collected &mdash; relisted</span>';
     if (!l.settle_by)  return '';
     var by = new Date(l.settle_by);
     var hrs = (by.getTime() - API.serverNow().getTime()) / 3600000;
     var when = by.toLocaleString('en-US', { weekday: 'long', month: 'short', day: 'numeric',
                                             hour: 'numeric', minute: '2-digit' });
+    var t = API.totalCents(l.current_price_cents, false);
     return '<span class="pos__settle' + (hrs < 24 ? ' is-urgent' : '') + '">' +
-             (hrs <= 0 ? 'Past the collection window' : 'Collect by ' + when) +
+             (hrs <= 0 ? 'Past the pickup window' : 'Pay and pick up by ' + when) +
            '</span>' +
-           (standing && standing.remaining <= 0
-             ? '<span class="pos__settle is-urgent">No walk-aways left &mdash; this one needs collecting</span>'
-             : '<button type="button" class="linkbtn pos__decline" data-decline="' + l.lot_no + '">' +
-                 'I no longer want this' + '</button>');
+           '<span class="pos__settle">' + money2(t.total) + ' with premium and tax</span>' +
+           '<button type="button" class="linkbtn pos__decline" data-decline="' + l.lot_no + '">' +
+             'I no longer want this' + '</button>';
   }
 
-  /* Walk-aways and paid lots. The database counts; this page only reports,
-     and re-draws the table if the count moved so the hand-back buttons match. */
+  /* A collected lot: where its seven-day return stands. my_returns() answers
+     for the caller only; the return columns are not public on the lot. */
+  function returnLine(l) {
+    var r = returns[l.lot_no];
+    if (!r) return '';
+    if (r.returned_at)       return '<span class="pos__settle is-back">Returned and refunded</span>';
+    if (r.return_refused_at) return '<span class="pos__settle is-back">Return not accepted</span>';
+    if (r.return_requested_at) {
+      return '<span class="pos__settle is-urgent">Return started &mdash; bring it to the dock</span>';
+    }
+    if (l.grade === 'd') return '<span class="pos__settle is-back">Final sale</span>';
+    var by = new Date(r.return_by);
+    if (by.getTime() <= API.serverNow().getTime()) return '';
+    var when = by.toLocaleString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+    return '<span class="pos__settle">Returnable until ' + when + '</span>' +
+           '<button type="button" class="linkbtn pos__decline" data-return="' + l.lot_no + '">' +
+             'Return this</button>';
+  }
+
+  /* Paid lots and fees. The database counts; this page only reports. */
   function paintStanding() {
     var el = document.getElementById('posStanding');
     if (!el) return;
     if (!standing) { el.innerHTML = ''; return; }
     var st = standing;
+    var open = fees.filter(function (f) { return !f.paid_at && !f.waived_at; });
+    var html = '';
     if (st.suspended) {
-      el.innerHTML = '<p class="standing is-suspended"><b>This paddle is suspended</b> for a won ' +
-        'lot that was not paid for or collected. You can still collect lots you have won. ' +
-        'Contact us to have bidding restored.</p>';
-      return;
+      html += '<p class="standing is-suspended"><b>This paddle is suspended.</b> You can still pay ' +
+        'for and collect lots you have won. Contact us to have bidding restored.</p>';
     }
-    var nextAt = (Math.floor(st.paid_lots / 5) + 1) * 5;
-    el.innerHTML = '<p class="standing">' +
-      (st.gold ? '<span class="standing__gold">Gold buyer</span> ' : '') +
-      '<b>' + st.remaining + ' of ' + st.allowance + '</b> walk-aways left' +
-      ' &middot; ' + st.paid_lots + (st.paid_lots === 1 ? ' lot' : ' lots') + ' paid for' +
-      ' &middot; ' + (nextAt - st.paid_lots) + ' more to earn another' +
-      (st.paid_lots === 0
-        ? '<span class="standing__warn">Until your first lot is paid for, letting a win run ' +
-          'out without handing it back suspends your paddle.</span>'
-        : '') +
-      ' <a href="terms.html#paying">How this works</a></p>';
+    if (st.fees_due_cents > 0) {
+      html += '<div class="standing is-suspended">' +
+        '<p><b>' + money2(st.fees_due_cents) + ' in fees is due</b>, and this paddle cannot bid ' +
+        'until it is paid. Contact us to settle it. <a href="terms.html#default">How fees work</a></p>' +
+        '<ul class="standing__fees">' + open.map(function (f) {
+          return '<li>' + money2(f.amount_cents) + ' &middot; ' +
+            (f.kind === 'relist' ? 'not collected' : 'handed back') + ' &middot; ' +
+            '<a href="lot.html?lot=' + f.lot_no + '">' + esc(f.title) + '</a></li>';
+        }).join('') + '</ul></div>';
+    } else if (!st.suspended) {
+      html += '<p class="standing"><b>In good standing.</b> ' +
+        st.paid_lots + (st.paid_lots === 1 ? ' lot' : ' lots') + ' paid for and collected' +
+        (st.walked_lots ? ' &middot; ' + st.walked_lots + ' handed back or not collected' : '') +
+        ' &middot; no fees due</p>';
+    }
+    el.innerHTML = html;
   }
 
   function loadStanding() {
     if (!API.myStanding) return;
-    API.myStanding().then(function (st) {
-      var moved = JSON.stringify(st) !== JSON.stringify(standing);
-      standing = st;
+    Promise.all([API.myStanding(), API.myFees(), API.myReturns()]).then(function (got) {
+      var before = JSON.stringify([standing, fees, returns]);
+      standing = got[0];
+      fees = got[1] || [];
+      returns = {};
+      (got[2] || []).forEach(function (r) { returns[r.lot_no] = r; });
       paintStanding();
-      if (moved) render(true);
+      if (JSON.stringify([standing, fees, returns]) !== before) render(true);
     });
   }
 
@@ -146,7 +176,7 @@
           var won  = done && r.is_leading && l.sold;
           /* settle_by, settled_at and declined_at are public columns on the
              lot; my_positions() says whether the lot is yours. */
-          var owed = won && !l.settled_at && !l.declined_at;
+          var owed = won && !l.settled_at && !l.declined_at && !l.forfeited_at;
           return '<tr class="' + (r.is_leading ? 'is-leading' : 'is-outbid') +
                    (owed ? ' is-owed' : '') + '">' +
             '<td><a href="lot.html?lot=' + r.lot_no + '">' +
@@ -156,6 +186,7 @@
             '<td><span class="pos__flag">' +
               (l.settled_at ? 'Collected'
                 : l.declined_at ? 'Handed back'
+                : (won && l.forfeited_at) ? 'Not collected'
                 : won ? 'Won'
                 : done ? 'Lost'
                 : r.is_leading ? 'Holding' : 'Outbid') +
@@ -175,20 +206,41 @@
     }
   }
 
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-decline]');
-    if (!b) return;
-    var lotNo = Number(b.dataset.decline);
-    if (!confirm('Hand lot ' + lotNo + ' back?\n\nIt goes straight back into the auction and ' +
-                 'you owe nothing. This cannot be undone.')) return;
-    b.disabled = true;
-    API.declineLot(lotNo)
-      .then(function () { return API.lots(); })
+  function reloadAll() {
+    return API.lots()
       .then(function (rows) {
         rows.forEach(function (l) { lotsByNo[l.lot_no] = l; });
         return AUTH.refresh();
       })
-      .then(render)
+      .then(function () { render(); });
+  }
+
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-return]');
+    if (r) {
+      var rNo = Number(r.dataset.return);
+      var why = prompt('Return lot ' + rNo + '?\n\nTell us what is wrong with it, or why it is ' +
+                       'coming back. Then bring the same piece to the pickup dock, in the ' +
+                       'condition you collected it, for a full refund.');
+      if (why === null) return;
+      r.disabled = true;
+      API.requestReturn(rNo, why)
+        .then(reloadAll)
+        .catch(function (err) { alert(err.message || 'That did not go through.'); r.disabled = false; });
+      return;
+    }
+
+    var b = e.target.closest('[data-decline]');
+    if (!b) return;
+    var lotNo = Number(b.dataset.decline);
+    var l = lotsByNo[lotNo] || {};
+    var fee = API.relistFeeCents(l.current_price_cents || 0);
+    if (!confirm('Hand lot ' + lotNo + ' back?\n\nIt goes straight back into the auction. A ' +
+                 'cancellation fee of ' + money2(fee) + ' (' + API.relistFeeRate + '% of the hammer) ' +
+                 'goes on your paddle, and you cannot bid until it is paid. This cannot be undone.')) return;
+    b.disabled = true;
+    API.declineLot(lotNo)
+      .then(reloadAll)
       .catch(function (err) { alert(err.message || 'That did not go through.'); b.disabled = false; });
   });
 

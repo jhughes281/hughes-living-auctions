@@ -41,12 +41,41 @@
     detail: 'Detail'
   };
 
+  /* The same four sentences as the rubric on the home page and in the terms. */
   var GRADE = {
-    a: 'Functionally new. Nothing wrong we could find.',
-    b: 'Repaired, and the repair leaves a trace you could point at.',
-    c: 'Repaired, with a flaw that stays visible.',
-    d: 'Parts or project. Sold as it sits, with no bench protection.'
+    a: 'Functionally new. Opened box, floor sample or a return that was never used. Nothing needed repair.',
+    b: 'Repaired and sound. The repair leaves a trace you can find if you look for it, and the tag says where.',
+    c: 'Repaired and sound, with a flaw that stays visible. The tag says what you will see.',
+    d: 'Parts or project. Sold exactly as it sits, usually incomplete. Final sale.'
   };
+
+  /* What this lot costs to take home at a given hammer, and the three things
+     a bidder otherwise has to go looking for. The arithmetic is
+     lot_total_cents() in 0014, mirrored in api.js. */
+  function costsHTML(l, closed) {
+    var hammer = priceOf(l);
+    var t = API.totalCents(hammer, false);
+    return '' +
+      '<section class="lot__costs" aria-label="What this lot costs">' +
+        '<h2 class="lot__costs-h">' + (closed ? 'What it cost' : 'If it closed at the current bid') + '</h2>' +
+        '<dl class="costs">' +
+          '<div><dt>Hammer price</dt><dd id="costHammer">' + money2(t.hammer) + '</dd></div>' +
+          '<div><dt>Buyer\u2019s premium, ' + API.premiumRate + '%</dt><dd id="costPrem">' + money2(t.premium) + '</dd></div>' +
+          '<div><dt>Sales tax, ' + API.taxRate + '%</dt><dd id="costTax">' + money2(t.tax) + '</dd></div>' +
+          '<div class="costs__total"><dt>You pay</dt><dd id="costTotal">' + money2(t.total) + '</dd></div>' +
+        '</dl>' +
+        '<ul class="lot__facts">' +
+          '<li><b>Pickup</b> In person in Houston, within ' + API.settlementDays + ' days of the close. We load, you strap.</li>' +
+          (l.grade === 'd'
+            ? '<li><b>Returns</b> Final sale. Grade D lots are sold as parts and cannot be returned.</li>'
+            : '<li><b>Returns</b> ' + API.returnDays + ' days from pickup, for any reason, for a full refund.</li>') +
+          '<li><b>If you win and walk away</b> A fee of ' + API.relistFeeRate + '% of the hammer, ' +
+            money(API.relistFeeMin) + ' minimum, and the lot goes back up.</li>' +
+        '</ul>' +
+        '<p class="lot__costs-more"><a href="index.html#bidding">Every fee</a> &middot; ' +
+          '<a href="terms.html">Terms of sale</a></p>' +
+      '</section>';
+  }
 
   /* The most common question about a piece of furniture, answered before it is
      asked. Any axis may be missing — a lamp has no meaningful depth. */
@@ -139,6 +168,7 @@
                           '. Whole dollars. We bid only as much as it takes to keep you in ' +
                           'front, up to your maximum.</p>') +
         '</div>' +
+        costsHTML(lot, closed) +
       '</div>' +
     '</article>';
 
@@ -168,7 +198,9 @@
     var min = minNext(lot);
     var dollars = prompt('Your maximum for lot ' + lot.lot_no + '\n\n' +
       lot.title + '\nCurrent bid ' + money(priceOf(lot)) + ', minimum ' + money(min) +
-      '.\nWe bid only as much as it takes to keep you in front.', String(min / 100));
+      '.\nWe bid only as much as it takes to keep you in front.\n\n' +
+      'A ' + API.premiumRate + '% buyer\u2019s premium and ' + API.taxRate + '% sales tax are added to the ' +
+      'hammer. Bids are commitments.', String(min / 100));
     if (dollars === null) return;
     var cents = Math.round(parseFloat(dollars) * 100);
     if (!isFinite(cents)) { say('That is not an amount.'); return; }
@@ -183,7 +215,10 @@
   }
 
   function doBuy() {
-    if (!confirm('Buy lot ' + lot.lot_no + ' now for ' + money(lot.buy_now_cents) + '?')) return;
+    var bt = API.totalCents(lot.buy_now_cents, false);
+    if (!confirm('Buy lot ' + lot.lot_no + ' now for ' + money(lot.buy_now_cents) + '?\n\n' +
+                 'With the ' + API.premiumRate + '% buyer\u2019s premium and sales tax you pay ' +
+                 money2(bt.total) + '. Pay and pick up within ' + API.settlementDays + ' days.')) return;
     API.buyNow(lot.lot_no, false, 'buy-' + lot.lot_no + '-' + Date.now())
       .then(function (r) { say('Lot ' + r.lot_no + ' is yours at ' + money(r.price_cents) + '.'); return reload(); })
       .catch(function (err) { say(err.message || 'That did not go through.'); });

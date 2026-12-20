@@ -115,9 +115,73 @@
     '</section>';
   }
 
-  /* Paddles 0012 suspended for not paying, with the reason it recorded and
-     the record behind it. Restoring lifts the block only: their walk-aways
-     stay spent, so another lapse suspends them again. */
+  function money2(c) { return '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function contact(r) {
+    return (r.email ? '<a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a>' : '&mdash;') +
+           (r.phone ? '<span class="office__no">' + esc(r.phone) + '</span>' : '');
+  }
+  function day(iso) {
+    return iso ? new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric' }) : '';
+  }
+
+  /* Fees owed for lots handed back or not collected (0014). A paddle on this
+     list cannot bid until its fee is marked paid or waived. */
+  function feesTable(rows) {
+    if (!rows || !rows.length) return '';
+    return '' +
+    '<section class="office__group">' +
+      '<h2 class="office__h">Fees due <span>' + rows.length + '</span></h2>' +
+      '<table class="office office--susp">' +
+        '<thead><tr>' +
+          '<th scope="col">Paddle</th><th scope="col">Contact</th>' +
+          '<th scope="col">Lot</th><th scope="col">Fee</th><th scope="col"></th>' +
+        '</tr></thead><tbody>' +
+        rows.map(function (r) {
+          return '<tr>' +
+            '<td><b>' + r.paddle + '</b><span class="office__no">' + esc(r.display_name || '') + '</span></td>' +
+            '<td>' + contact(r) + '</td>' +
+            '<td><a href="lot.html?lot=' + r.lot_no + '">' + esc(r.title) + '</a>' +
+              '<span class="office__no">Lot ' + r.lot_no + ' &middot; ' +
+              (r.kind === 'relist' ? 'not collected' : 'handed back') + ' ' + day(r.created_at) + '</span></td>' +
+            '<td class="office__num">' + money2(r.amount_cents) + '</td>' +
+            '<td><button type="button" class="linkbtn office__settle" data-fee-paid="' + r.fee_id + '">Mark paid</button> ' +
+                '<button type="button" class="linkbtn office__settle" data-fee-waive="' + r.fee_id + '">Waive</button></td>' +
+          '</tr>';
+        }).join('') +
+      '</tbody></table>' +
+    '</section>';
+  }
+
+  /* Returns the buyer has started and the office has not yet looked at. */
+  function returnsTable(rows) {
+    if (!rows || !rows.length) return '';
+    return '' +
+    '<section class="office__group">' +
+      '<h2 class="office__h">Returns to check <span>' + rows.length + '</span></h2>' +
+      '<table class="office office--susp">' +
+        '<thead><tr>' +
+          '<th scope="col">Lot</th><th scope="col">Buyer</th>' +
+          '<th scope="col">Reason</th><th scope="col">Hammer</th><th scope="col"></th>' +
+        '</tr></thead><tbody>' +
+        rows.map(function (r) {
+          return '<tr>' +
+            '<td><a href="lot.html?lot=' + r.lot_no + '">' + esc(r.title) + '</a>' +
+              '<span class="office__no">Lot ' + r.lot_no + ' &middot; collected ' + day(r.settled_at) + '</span></td>' +
+            '<td><b>' + r.paddle + '</b><span class="office__no">' + esc(r.display_name || '') + '</span>' + contact(r) + '</td>' +
+            '<td>' + esc(r.return_reason || '') +
+              '<span class="office__no">asked ' + day(r.return_requested_at) + '</span></td>' +
+            '<td class="office__num">' + money2(r.price_cents) + '</td>' +
+            '<td><button type="button" class="linkbtn office__settle" data-return-accept="' + r.lot_no + '">Accept and refund</button> ' +
+                '<button type="button" class="linkbtn office__settle" data-return-refuse="' + r.lot_no + '">Refuse</button></td>' +
+          '</tr>';
+        }).join('') +
+      '</tbody></table>' +
+    '</section>';
+  }
+
+  /* Suspended paddles, with the reason recorded and the record behind it.
+     Since 0014 nobody is suspended automatically; the office does it by hand.
+     Restoring lifts the block only: any fee they owe still has to be paid. */
   function suspendedTable(rows) {
     if (!rows || !rows.length) return '';
     return '' +
@@ -140,7 +204,8 @@
               '<span class="office__no">' + (when ? 'since ' + when : '') +
               (r.restored_before ? (when ? ' &middot; ' : '') + 'suspended before' : '') + '</span></td>' +
             '<td class="office__num">' + r.paid_lots + ' paid' +
-              '<span class="office__no">' + r.walked_lots + ' of ' + r.allowance + ' walk-aways used</span></td>' +
+              '<span class="office__no">' + r.walked_lots + ' walked away' +
+              (r.fees_due_cents ? ' &middot; ' + money2(r.fees_due_cents) + ' due' : '') + '</span></td>' +
             '<td><button type="button" class="linkbtn office__settle" data-restore="' + r.paddle + '">' +
               'Restore bidding</button></td>' +
           '</tr>';
@@ -149,7 +214,7 @@
     '</section>';
   }
 
-  function render(lots, sum, suspended) {
+  function render(lots, sum, suspended, fees, returns) {
     document.getElementById('staffEyebrow').textContent =
       'Office · paddle ' + AUTH.session.paddle;
     sumHost.innerHTML = summary(sum);
@@ -176,6 +241,8 @@
     });
 
     var html =
+      returnsTable(returns) +
+      feesTable(fees) +
       table('Past the window &mdash; relisting', overdue, 'won') +
       table('To collect', current, 'won') +
       table('Closing within a day', soon, 'open') +
@@ -211,8 +278,19 @@
                        console.warn('suspended list unavailable (' + err.message + ')');
                        return [];
                      })
+                   : [],
+                 /* Likewise a database without 0014. */
+                 API.staffFees
+                   ? API.staffFees().catch(function (err) {
+                       console.warn('fee list unavailable (' + err.message + ')'); return [];
+                     })
+                   : [],
+                 API.staffReturns
+                   ? API.staffReturns().catch(function (err) {
+                       console.warn('returns queue unavailable (' + err.message + ')'); return [];
+                     })
                    : []])
-      .then(function (r) { render(r[0], r[1], r[2]); })
+      .then(function (r) { render(r[0], r[1], r[2], r[3], r[4]); })
       .catch(function (err) {
         sumHost.innerHTML = '';
         host.innerHTML = err.code === 'NOTSTAFF'
@@ -223,12 +301,36 @@
       });
   }
 
+  /* Fees and returns. Each asks first, because each is a record of money. */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-fee-paid],[data-fee-waive],[data-return-accept],[data-return-refuse]');
+    if (!t) return;
+    var d = t.dataset, run;
+    if (d.feePaid) {
+      if (!confirm('Mark this fee as paid?\n\nThe paddle can bid again once it owes nothing.')) return;
+      run = API.closeFee(Number(d.feePaid), false);
+    } else if (d.feeWaive) {
+      if (!confirm('Waive this fee?\n\nIt is recorded as waived, not paid.')) return;
+      run = API.closeFee(Number(d.feeWaive), true);
+    } else if (d.returnAccept) {
+      if (!confirm('Accept the return on lot ' + d.returnAccept + '?\n\nOnly after the piece is back ' +
+                   'on the dock and checked against its tag. The refund itself is issued ' +
+                   'separately, to the card the buyer paid with.')) return;
+      run = API.resolveReturn(Number(d.returnAccept), true);
+    } else {
+      if (!confirm('Refuse the return on lot ' + d.returnRefuse + '?\n\nTell the buyer why.')) return;
+      run = API.resolveReturn(Number(d.returnRefuse), false);
+    }
+    t.disabled = true;
+    run.then(load).catch(function (err) { alert(err.message || 'That did not go through.'); t.disabled = false; });
+  });
+
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-restore]');
     if (!b) return;
     var paddle = Number(b.dataset.restore);
-    if (!confirm('Restore bidding for paddle ' + paddle + '?\n\nTheir walk-aways stay used, ' +
-                 'so letting another win lapse will suspend them again.')) return;
+    if (!confirm('Restore bidding for paddle ' + paddle + '?\n\nAny fee they owe still has to be paid ' +
+                 'before they can bid.')) return;
     b.disabled = true;
     API.restoreBidder(paddle)
       .then(load)
