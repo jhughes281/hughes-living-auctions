@@ -54,6 +54,7 @@ for (const f of ['./00_auth_shim.sql',
                  '../supabase/migrations/0011_office_settlement.sql',
                  '../supabase/migrations/0012_buyer_standing.sql',
                  '../supabase/migrations/0013_office_suspended.sql',
+                 '../supabase/migrations/0014_premium_fees_returns.sql',
                  '../supabase/seed.sql']) {
   try {
     await db.query(read(f));
@@ -79,7 +80,7 @@ try {
   await db.query(strip(read('./05_detail_test.sql')));
   console.log('\n== settlement: the window, declining, and relisting ==');
   await db.query(strip(read('./06_settlement_test.sql')));
-  console.log('\n== buyer standing: walk-aways, gold, and suspension ==');
+  console.log('\n== buyer standing: premium, fees, and returns ==');
   await db.query(strip(read('./07_standing_test.sql')));
   console.log('\n== office: suspended paddles and restoring them ==');
   await db.query(strip(read('./08_office_suspended_test.sql')));

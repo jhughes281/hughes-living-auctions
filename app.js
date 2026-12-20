@@ -250,7 +250,7 @@
       if (stub.querySelector('.extend-flag')) continue;
       var p = document.createElement('p');
       p.className = 'extend-flag';
-      p.textContent = 'Bid in the last two minutes — clock extended';
+      p.textContent = 'Bid in the last two minutes — clock reset to two';
       stub.appendChild(p);
       (function (node) { setTimeout(function () { node.remove(); }, 12000); })(p);
     }
@@ -310,7 +310,7 @@
           ? plural(rest, 'more piece', 'more pieces') +
             (pallets.length === 1 ? ' off pallet ' + pallets[0] : pallets.length ? ' off ' + pallets.length + ' pallets' : '') + '. '
           : 'One lot open. ') +
-        'Each opened at a dollar and closes on its own clock. Bid in the last two minutes and the clock pushes out two more.';
+        'Each opened at a dollar and closes on its own clock. Bid in the last two minutes and the clock resets to two.';
     } else if (upcoming.length) {
       eyebrow.textContent = 'Next sale opens ' + dateWords(upcoming[0].opens_at);
       lotsLede.textContent = plural(upcoming.length, 'lot is', 'lots are') +
@@ -423,6 +423,10 @@
   var sHint   = document.getElementById('minHint');
   var sCost   = document.getElementById('protectCost');
   var sTotal  = document.getElementById('sheetTotal');
+  /* sTax was read below without ever being declared, which threw inside
+     paintTotals() and stopped the sheet opening at all. */
+  var sTax    = document.getElementById('sheetTax');
+  var sPrem   = document.getElementById('sheetPrem');
   var sSubmit = document.getElementById('sheetSubmit');
   var current = null, returnTo = null;
   /* One idempotency key per opening of the sheet, reused across retries. A
@@ -442,14 +446,15 @@
     if (!current) return;
     var dollars = parseFloat(fMax.value);
     var cents = isNaN(dollars) ? 0 : Math.round(dollars * 100);
-    var prot = fProtect.checked && cents > 0 ? API.protectionCents(cents) : 0;
-    /* Tax is on the goods. Whether a service contract is taxable in Texas is a
-       question for an accountant, so protection is left out rather than
-       quietly charged. */
-    var tax  = cents > 0 ? API.taxCents(cents) : 0;
-    sCost.textContent  = prot ? money2(prot) : '—';
-    if (sTax) sTax.textContent = tax ? money2(tax) : '—';
-    sTotal.textContent = cents ? money2(cents + prot + tax) : '—';
+    /* The premium is part of the price, so tax is on hammer plus premium.
+       Whether a service contract is taxable in Texas is a question for an
+       accountant, so protection is left out rather than quietly charged.
+       The arithmetic is lot_total_cents() in 0014, mirrored in api.js. */
+    var t = API.totalCents(Math.max(0, cents), fProtect.checked && cents > 0);
+    sCost.textContent  = cents > 0 ? money2(API.protectionCents(cents)) : '—';
+    if (sPrem) sPrem.textContent = cents > 0 ? money2(t.premium) : '—';
+    if (sTax)  sTax.textContent  = cents > 0 ? money2(t.tax) : '—';
+    sTotal.textContent = cents > 0 ? money2(t.total) : '—';
   }
 
   function paintSheetNow() {
@@ -535,7 +540,10 @@
       promptSignIn(function () { doBuyNow(lot); });
       return;
     }
-    if (!confirm('Buy lot ' + lot.lot_no + ' now for ' + money(lot.buy_now_cents) + '?')) return;
+    var bt = API.totalCents(lot.buy_now_cents, false);
+    if (!confirm('Buy lot ' + lot.lot_no + ' now for ' + money(lot.buy_now_cents) + '?\n\n' +
+                 'With the ' + API.premiumRate + '% buyer\u2019s premium and sales tax you pay ' +
+                 money2(bt.total) + '. Pay and pick up within ' + API.settlementDays + ' days.')) return;
     API.buyNow(lot.lot_no, false, newKey('buy', lot.lot_no))
       .then(function (r) {
         say('Lot ' + r.lot_no + ' is yours at ' + money(r.price_cents) + '.');

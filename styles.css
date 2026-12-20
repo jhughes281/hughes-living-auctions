@@ -732,3 +732,49 @@ button{ font:inherit; color:inherit; }
 .promo a:hover, .promo a:focus-visible{ color:#D9BC7F; }
 .promo :where(a):focus-visible{ outline-color:#D9BC7F; }
 @media (max-width:899px){ .promo__more{ display:none; } .promo{ letter-spacing:.1em; } }
+
+/* ---------- how it works: the sale in four steps ---------- */
+.band--tight{ padding-block:clamp(2.5rem,6vw,4.5rem); }
+.expect{ list-style:none; margin:0; padding:0; display:grid; gap:1px; background:var(--line); border:1px solid var(--line); }
+.expect__step{ background:var(--card); padding:1.6rem 1.5rem 1.7rem; }
+.expect__no{ font-family:var(--f-data); font-size:.72rem; letter-spacing:.1em; color:var(--accent); }
+.expect__step h3{ font-family:var(--f-disp); font-weight:500; font-size:1.45rem; line-height:1.15; color:var(--ink); margin:.5rem 0 .55rem; }
+.expect__step p{ margin:0; font-size:.93rem; }
+@media (min-width:640px){ .expect{ grid-template-columns:repeat(2,1fr); } }
+@media (min-width:1000px){ .expect{ grid-template-columns:repeat(4,1fr); } }
+
+/* ---------- the fee tables on the home page ---------- */
+.incr td b{ color:var(--ink); font-weight:600; }
+.rule a, .sheet__fine a{ color:var(--accent); }
+
+/* ---------- lot page: what it costs, pickup, returns ---------- */
+.lot__costs{ margin-top:1.8rem; padding-top:1.4rem; border-top:1px solid var(--line); }
+.lot__costs-h{ font-family:var(--f-data); font-weight:700; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin:0 0 .8rem; }
+.costs{ margin:0; display:grid; gap:.4rem; }
+.costs div{ display:flex; justify-content:space-between; gap:1rem; font-size:.93rem; }
+.costs dt{ color:var(--ink-2); }
+.costs dd{ margin:0; font-variant-numeric:tabular-nums; color:var(--ink); }
+.costs__total{ margin-top:.35rem; padding-top:.6rem; border-top:1px solid var(--line); font-weight:600; }
+.costs__total dt{ color:var(--ink); }
+.lot__facts{ list-style:none; margin:1.4rem 0 0; padding:0; display:grid; gap:.7rem; font-size:.9rem; }
+.lot__facts b{ display:block; font-family:var(--f-data); font-weight:700; font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin-bottom:.1rem; }
+.lot__costs-more{ margin:1.1rem 0 0; font-size:.84rem; }
+.lot__costs-more a{ color:var(--accent); }
+
+/* ---------- paddle: fees due ---------- */
+.standing p{ margin:0; }
+.standing__fees{ list-style:none; margin:.6rem 0 0; padding:0; font-size:.9rem; color:var(--ink-2); display:grid; gap:.25rem; }
+.standing__fees a{ color:var(--ink); }
+.standing a{ color:var(--accent); }
+
+/* ---------- terms: contents ---------- */
+.legal__toc{ margin:0 0 2.2rem; padding:1.2rem 1.4rem; background:var(--cream); }
+.legal__toc ol{ margin:0; padding-left:1.3rem; display:grid; gap:.3rem; font-size:.93rem; }
+.legal__toc a{ color:var(--ink); text-decoration-color:var(--line); text-underline-offset:3px; }
+.legal__toc a:hover{ color:var(--accent); }
+@media (min-width:700px){ .legal__toc ol{ grid-template-columns:1fr 1fr; column-gap:2.5rem; grid-auto-flow:column; grid-template-rows:repeat(6,auto); } }
+.legal a{ color:var(--accent); }
+.legal h3{ scroll-margin-top:6rem; }
+
+/* seven primary links need a little less air than six did */
+@media (min-width:900px) and (max-width:1180px){ .nav{ gap:1.1rem; } .nav a{ font-size:.82rem; } }

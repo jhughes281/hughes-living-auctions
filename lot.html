@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600&family=Courier+Prime:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261023b">
+<link rel="stylesheet" href="styles.css?v=20261220">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -33,9 +33,10 @@
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="index.html#lots">Live lots</a>
+      <a href="index.html#how">How it works</a>
       <a href="index.html#tag">The tag</a>
-      <a href="index.html#protection">Protection</a>
-      <a href="index.html#bidding">Bidding &amp; pickup</a>
+      <a href="index.html#bidding">Fees &amp; pickup</a>
+      <a href="index.html#returns">Returns</a>
       <a href="index.html#closed">Closed</a>
       <a href="paddle.html">Your paddle</a>
       <a href="staff.html" data-staff-only hidden>Office</a>
@@ -47,12 +48,13 @@
   </div>
   <div class="wrap"><div class="mobnav" id="mobnav">
     <a href="index.html#lots">Live lots</a>
+    <a href="index.html#how">How it works</a>
     <a href="index.html#tag">The tag</a>
-    <a href="index.html#protection">Protection</a>
-    <a href="index.html#bidding">Bidding &amp; pickup</a>
+    <a href="index.html#bidding">Fees &amp; pickup</a>
+    <a href="index.html#returns">Returns</a>
     <a href="index.html#closed">Closed</a>
-      <a href="paddle.html">Your paddle</a>
-      <a href="staff.html" data-staff-only hidden>Office</a>
+    <a href="paddle.html">Your paddle</a>
+    <a href="staff.html" data-staff-only hidden>Office</a>
     <button class="paddle" type="button" data-paddle><span data-paddle-label>Sign in</span> <b data-paddle-no></b></button>
   </div></div>
 </header>
@@ -82,15 +84,16 @@
         <ul>
           <li><a href="index.html#lots">Open lots</a></li>
           <li><a href="index.html#closed">Closed results</a></li>
+          <li><a href="index.html#how">How it works</a></li>
           <li><a href="index.html#tag">Grade rubric</a></li>
-          <li><a href="index.html#bidding">Increments and rules</a></li>
+          <li><a href="index.html#bidding">Bidding, fees and pickup</a></li>
         </ul>
       </div>
       <div>
         <h2 class="foot__h">The shop</h2>
         <ul>
-          <li><a href="index.html#bidding">Pickup and delivery</a></li>
-          <li><a href="index.html#protection">Bench protection</a></li>
+          <li><a href="index.html#returns">Returns and bench protection</a></li>
+          <li><a href="terms.html">Terms of sale</a></li>
           <li><a href="https://hugheslivingco.com">Hughes Living Co. store</a></li>
           <li><a href="mailto:auctions@hugheslivingco.com">auctions@hugheslivingco.com</a></li>
         </ul>
@@ -101,25 +104,21 @@
       <span><a href="terms.html">Terms of sale</a> &middot; <a href="privacy.html">Privacy</a></span>
     </div>
     <p class="foot__legal">
-      <!-- TODO: replace LEGAL_ENTITY with the name on the Certificate of Formation,
-           and confirm the assumed-name filing is on record with the county clerk
-           and the Texas Secretary of State before the first sale. -->
-      Hughes Living Auctions and Hughes Living Co. are assumed names of
-      <b>LEGAL_ENTITY</b>, a Texas seller permitted by the Comptroller of Public
-      Accounts. Texas sales tax is collected on every lot at the Houston rate
-      &mdash; 6.25% state, 1.00% City of Houston, 1.00% Houston MTA &mdash; and
-      remitted to the Comptroller.
-      <!-- The permit NUMBER is deliberately not published. Texas issues sole
-           proprietors a taxpayer number built around the holder's SSN, and this
-           permit is in a personal name. Buyers do not need it; suppliers get it
-           on a resale certificate, privately. -->
+      <!-- TODO before the first sale: name the legal entity here and in terms.html
+           section 1 (the name the sales tax permit and assumed-name certificates
+           are filed under). The permit NUMBER is deliberately not published. -->
+      Hughes Living Auctions is the auction side of Hughes Living Co., a Houston,
+      Texas furniture seller holding a Texas sales tax permit. A 10% buyer&rsquo;s
+      premium is added to every hammer price. Texas sales tax is collected on the
+      hammer plus premium at the Houston rate &mdash; 6.25% state, 1.00% City of
+      Houston, 1.00% Houston MTA &mdash; and remitted to the Comptroller.
     </p>
   </div>
 </footer>
 
-<script src="config.js"></script>
-<script src="api.js"></script>
-<script src="auth.js?v=20261023"></script>
-<script src="lot.js"></script>
+<script src="config.js?v=20261220"></script>
+<script src="api.js?v=20261220"></script>
+<script src="auth.js?v=20261220"></script>
+<script src="lot.js?v=20261220"></script>
 </body>
 </html>

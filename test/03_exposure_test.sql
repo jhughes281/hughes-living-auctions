@@ -82,3 +82,45 @@ begin
   raise notice '  ok  my_positions() returns % of my own lots', n;
   reset role;
 end $$;
+
+-- Fees (0014): what is owed is the buyer's business and the office's.
+do $$
+declare n int;
+begin
+  set local role anon;
+  begin
+    perform amount_cents from fees;
+    raise exception 'FAIL: anon read the fees table';
+  exception when insufficient_privilege then
+    raise notice '  ok  anon cannot read fees';
+  end;
+  reset role;
+
+  -- Five fees exist by now (Alice, Carol, Nora, Ned, Paul). Alice's own is
+  -- the one from lot 900, already paid.
+  perform set_config('test.uid', '11111111-1111-1111-1111-111111111111', false);  -- Alice
+  set local role authenticated;
+  select count(*) into n from fees;
+  if n <> 1 then raise exception 'FAIL: Alice should see only her own fee, saw %', n; end if;
+  raise notice '  ok  a bidder sees no rows for anyone else''s fees';
+  begin
+    perform closed_by from fees;
+    raise exception 'FAIL: authenticated read fees.closed_by';
+  exception when insufficient_privilege then
+    raise notice '  ok  who closed a fee is not on the wire';
+  end;
+  begin
+    perform return_reason from lots;
+    raise exception 'FAIL: authenticated read return_reason';
+  exception when insufficient_privilege then
+    raise notice '  ok  return reasons are not readable from lots';
+  end;
+  reset role;
+
+  perform set_config('test.uid', 'aaaaaaaa-0000-4000-8000-000000000004', false);  -- Paul
+  set local role authenticated;
+  select count(*) into n from fees;
+  if n <> 1 then raise exception 'FAIL: Paul should see his one fee, saw %', n; end if;
+  raise notice '  ok  and a bidder can read their own';
+  reset role;
+end $$;

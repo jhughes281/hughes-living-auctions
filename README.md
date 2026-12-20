@@ -39,7 +39,7 @@ and Supabase Auth replaces it in production.
 npm test
 ```
 
-52 assertions: the published rules, what anon and a signed-in bidder can read, and a race
+199 assertions: the published rules, what anon and a signed-in bidder can read, and a race
 suite that fires 20 real connections at one lot and checks that nothing is lost, exactly one
 bidder leads, the cached price still equals the derived price, and ten simultaneous bids
 inside the two-minute window leave two minutes rather than twenty.
@@ -177,6 +177,7 @@ prints lives in SQL rather than in the page.
 | `0011_office_settlement` | the settlement clock on the office screen |
 | `0012_buyer_standing` | walk-aways (2, +1 per 5 paid), gold buyers, suspension for non-payment |
 | `0013_office_suspended` | suspended paddles on the office screen, and restoring them |
+| `0014_premium_fees_returns` | 10% buyer's premium, seven days to pay and collect, a 5% fee in place of walk-aways, seven-day returns, name and phone at registration |
 
 Changing a rate or a window is a migration on purpose: the number that applied
 to a sale is something you may have to justify later, and a value editable in a
@@ -189,7 +190,13 @@ dashboard leaves no record of when it changed.
 - Published increments: $5 under $50, $10 to $249, $25 to $999, $50 above
 - **Two-minute rule** — a bid inside the final two minutes pushes the close out two minutes
 - Buy-it-now, removed from a lot as soon as it takes a bid
+- **Buyer's premium** of 10% on the hammer; sales tax is on hammer plus premium
 - Bench protection priced at 6% of the bid, $8 minimum, computed live in the bid sheet
+- **Seven days** to pay and collect. Handing a lot back, or letting the window run out,
+  puts a fee of 5% of the hammer ($1 minimum) on the paddle, and a paddle with an unpaid
+  fee cannot bid or buy. The office marks a fee paid or waives it
+- **Seven-day returns** on grades A to C: the buyer starts one on the paddle page, the
+  office accepts or refuses it once the piece is back
 - Watchlist and paddle number persist in `localStorage`
 
 ## Before this goes live
@@ -200,18 +207,32 @@ page, there is no server" — has been wrong since the Supabase project went up.
 
 What genuinely stands between this and a first sale:
 
+**The terms now promise things the system cannot do yet.** `terms.html`, the home
+page and `privacy.html` describe the sale as it will run: a card on file before
+bidding, fees charged to that card, refunds to it. None of that exists until a
+payment processor is wired in. The fee ledger, the bidding block and the returns
+queue are real and tested; charging and refunding are done by hand until then.
+Do not put these pages in front of bidders before payments are in.
+
 **Needs a person, not code**
 
-- `LEGAL_ENTITY` in the footer of every page, and in `terms.html`. The sales tax
-  permit is issued to a personal name with the business name "Hughes Furniture",
-  which is neither name the site trades under.
-- `CONTACT_EMAIL` — `auctions@hugheslivingco.com` does not exist yet.
+- The legal entity. The footer and `terms.html` section 1 now say "the auction
+  side of Hughes Living Co." with a TODO comment where the legal name belongs. The
+  sales tax permit is issued to a personal name with the business name "Hughes
+  Furniture", which is neither name the site trades under.
+- `auctions@hugheslivingco.com` is printed in the footer, the terms and the
+  privacy notice, and does not exist yet.
+- The numbers chosen in 0014: 10% premium, 5% fee with a $1 floor, seven and
+  seven days. Each is one function; changing one is a one-line migration.
+- Whether Texas taxes the buyer's premium the way 0014 assumes (tax on hammer
+  plus premium). An accountant's call.
 - Pickup address and hours. Nowhere on the site.
 - Bench protection terms. 6% of the hammer, $8 minimum, ninety days is invented
   text, and Texas may treat a paid coverage plan as a service contract with its
   own registration requirements.
-- A lawyer over `terms.html` and `privacy.html`. Both are drafts that describe
-  the real system accurately; neither has been reviewed.
+- A lawyer over `terms.html` and `privacy.html`. Both are drafts. Section 12 of
+  the terms (liability cap, Texas law, Harris County venue) and the fee wording
+  in section 7 are the parts most in need of one.
 - Photographs of the flaws. Every lot page still says the flaw is not pictured,
   because it is not. The gallery is built and waiting.
 
@@ -222,13 +243,20 @@ What genuinely stands between this and a first sale:
   recovery, and no way to tell a winner their four-day window has started.
 - Outbid and settlement notifications. Not auth emails, so SMTP alone does not
   provide them — they need a trigger and an Edge Function.
-- Payments. A winner who cannot be charged is not a sale.
+- Payments. A winner who cannot be charged is not a sale, and since 0014 the
+  terms require a card on file before the first bid. Registration collects name,
+  phone, email and password; the card step is not built.
+- Naming who will collect a lot, and a pickup appointment. The terms say a buyer
+  can send someone else; today that is an email to the office.
 
 **Known and deliberate**
 
 - Nothing prevents the seller bidding on their own lots. No technical control
   exists, and `lot_events` would record it plainly. Worth a rule before anyone
   else has an account.
+- Nobody is suspended automatically any more. 0012's rule (a new buyer who never
+  pays is suspended on the first no-show) went with the walk-aways; the unpaid fee
+  blocks the paddle instead, and the office suspends repeat offenders by hand.
 - Relisted lots reopen for 72 hours by default. That number is a guess, and the
   real answer probably depends on whether forfeited stock should join the next
   scheduled sale instead.

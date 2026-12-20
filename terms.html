@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of sale &mdash; Hughes Living Auctions</title>
-<meta name="description" content="The rules the auction runs on: bidding, the two-minute rule, collection and tax.">
+<meta name="description" content="The rules the auction runs on: bidding, the buyer's premium, tax, pickup, fees and seven-day returns.">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Terms of sale &mdash; Hughes Living Auctions">
 <meta property="og:description" content="Furniture bought by the pallet, repaired on the bench, and auctioned with the damage printed on the tag.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://hugheslivingauctions.com/brand/og-logo.png">
-<meta property="og:url" content="https://hugheslivingauctions.com/">
-<link rel="canonical" href="https://hugheslivingauctions.com/">
+<meta property="og:url" content="https://hugheslivingauctions.com/terms.html">
+<link rel="canonical" href="https://hugheslivingauctions.com/terms.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600&family=Courier+Prime:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261023b">
+<link rel="stylesheet" href="styles.css?v=20261220">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -30,15 +30,16 @@
 </div>
 <header class="masthead">
   <div class="wrap masthead__in">
-    <a class="mark" href="#top" aria-label="Hughes Living Auctions, back to top">
+    <a class="mark" href="index.html" aria-label="Hughes Living Auctions, home">
       <img class="mark__logo" src="brand/logo-twoline.svg" width="3250" height="1765" alt="Hughes Living Auctions">
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="#lots">Live lots</a>
-      <a href="#tag">The tag</a>
-      <a href="#protection">Protection</a>
-      <a href="#bidding">Bidding &amp; pickup</a>
-      <a href="#closed">Closed</a>
+      <a href="index.html#lots">Live lots</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#tag">The tag</a>
+      <a href="index.html#bidding">Fees &amp; pickup</a>
+      <a href="index.html#returns">Returns</a>
+      <a href="index.html#closed">Closed</a>
       <a href="paddle.html">Your paddle</a>
       <a href="staff.html" data-staff-only hidden>Office</a>
     </nav>
@@ -48,11 +49,12 @@
     </button>
   </div>
   <div class="wrap"><div class="mobnav" id="mobnav">
-    <a href="#lots">Live lots</a>
-    <a href="#tag">The tag</a>
-    <a href="#protection">Protection</a>
-    <a href="#bidding">Bidding &amp; pickup</a>
-    <a href="#closed">Closed</a>
+    <a href="index.html#lots">Live lots</a>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#tag">The tag</a>
+    <a href="index.html#bidding">Fees &amp; pickup</a>
+    <a href="index.html#returns">Returns</a>
+    <a href="index.html#closed">Closed</a>
     <a href="paddle.html">Your paddle</a>
     <a href="staff.html" data-staff-only hidden>Office</a>
     <button class="paddle" type="button" data-paddle><span data-paddle-label>Sign in</span> <b data-paddle-no></b></button>
@@ -64,29 +66,95 @@
   <div class="wrap">
     <p class="eyebrow">Terms of sale</p>
     <h1 class="sect-title">What you agree to when you bid</h1>
-    <p class="lede">These are the rules the auction actually runs on. Every number
-      below is enforced by the system, not by anyone&rsquo;s judgement on the day.</p>
+    <p class="lede">These are the rules the auction runs on. Every number below
+      is enforced by the system, not by anyone&rsquo;s judgement on the day.</p>
 
-    <p class="legal__stamp">Last updated <time datetime="2026-10-12">12 October 2026</time>.
-      <b>Draft.</b> This has not been reviewed by a lawyer. Do not rely on it as a
-      binding agreement until it has been.</p>
+    <p class="legal__stamp">Last updated <time datetime="2026-12-20">20 December 2026</time>.
+      <b>Draft for review.</b> These terms have not yet been reviewed by a lawyer.</p>
 
-    <h2>1. Who you are dealing with</h2>
-    <p>Hughes Living Auctions is an assumed name of <b>LEGAL_ENTITY</b>, a Texas
-      seller permitted by the Comptroller of Public Accounts. We buy furniture and
+    <nav class="legal__toc" aria-label="Sections">
+      <ol>
+        <li><a href="#who">Who you are dealing with</a></li>
+        <li><a href="#accounts">Accounts and paddles</a></li>
+        <li><a href="#condition">Listings, grades and condition</a></li>
+        <li><a href="#bidding">Bidding</a></li>
+        <li><a href="#price">What you pay</a></li>
+        <li><a href="#paying">Paying and pickup</a></li>
+        <li><a href="#default">If you do not complete a purchase</a></li>
+        <li><a href="#returns">Returns and refunds</a></li>
+        <li><a href="#protection">Bench protection</a></li>
+        <li><a href="#void">When we cancel a sale</a></li>
+        <li><a href="#disputes">Questions, disputes and chargebacks</a></li>
+        <li><a href="#general">Liability, governing law and changes</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="who">1. Who you are dealing with</h2>
+    <!-- TODO before the first sale: add the legal name the sales tax permit and
+         the assumed-name certificates are filed under. -->
+    <p>Hughes Living Auctions is the auction side of Hughes Living Co., a Houston,
+      Texas furniture seller holding a Texas sales tax permit. We buy furniture and
       household goods by the pallet &mdash; customer returns, freight damage and
-      short-parts stock &mdash; repair what we can, and sell the result at auction.
-      We sell our own property. We are not acting for anyone else.</p>
+      short-parts stock &mdash; repair what we can, and sell the result at auction.</p>
+    <p>We sell our own property. Every lot on this site belongs to us until you
+      collect it, and your contract is with us. There are no third-party sellers
+      here and we do not act as anyone&rsquo;s agent.</p>
+    <p>By registering, bidding or buying you agree to these terms and to the
+      <a href="privacy.html">privacy notice</a>.</p>
 
-    <h2>2. A bid is a commitment</h2>
-    <p>When you place a bid you are offering to buy that lot at that price. If you
-      are the high bidder when the clock stops, the lot is yours and you owe the
-      hammer price plus tax.</p>
-    <p>Bids cannot be retracted. Every bid is recorded permanently, with the time
-      it was placed and the paddle that placed it. We do not delete bids, edit
-      them, or place any of our own.</p>
+    <h2 id="accounts">2. Accounts and paddles</h2>
+    <p>You need an account to bid. Registering issues you a paddle number, which
+      is how you appear on a lot.</p>
+    <ul class="legal__list">
+      <li>You must be at least <b>18</b> and able to enter a binding contract.</li>
+      <li>Register with your real name, an email address and a phone number you
+        can be reached on. We use them to tell you that you have won and to
+        arrange pickup.</li>
+      <li>A valid <b>payment card on file</b> is required before you can bid. It
+        is not charged until you win, or until a fee in section 7 falls due.</li>
+      <li><b>One paddle per person.</b> A second account opened to get around a
+        fee or a suspension will be closed along with the first.</li>
+      <li>Keep your password to yourself. Bids placed from your account are
+        treated as yours.</li>
+    </ul>
+    <p>We may suspend a paddle for unpaid fees, repeated failure to pay for or
+      collect lots, abuse of other bidders or our staff, a chargeback made
+      without contacting us first, or any attempt to interfere with the auction.
+      A suspended paddle cannot bid or buy. You can still collect and pay for
+      lots you have already won.</p>
 
-    <h2>3. How the price moves</h2>
+    <h2 id="condition">3. Listings, grades and condition</h2>
+    <p>Everything here arrived damaged, incomplete or returned. Each lot carries
+      three lines: what we <b>found</b>, what we <b>fixed</b>, and what is
+      <b>still</b> wrong. The third line is the one that matters &mdash; it is the
+      flaw you are buying on purpose.</p>
+    <table class="legal__table">
+      <thead><tr><th scope="col">Grade</th><th scope="col">Means</th><th scope="col">Returns</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>Functionally new. Opened box, floor sample or a return that was never used. Nothing needed repair.</td><td>7 days</td></tr>
+        <tr><td>B</td><td>Repaired and sound. The repair leaves a trace you can find if you look for it, and the tag says where.</td><td>7 days</td></tr>
+        <tr><td>C</td><td>Repaired and sound, with a flaw that stays visible. The tag says what you will see.</td><td>7 days</td></tr>
+        <tr><td>D</td><td>Parts or project. Sold exactly as it sits, usually incomplete.</td><td>Final sale</td></tr>
+      </tbody>
+    </table>
+    <p>Lots are sold as described on the tag, with the faults the tag lists.
+      Photographs show the actual piece unless the lot page says otherwise.
+      Retail prices are the manufacturer&rsquo;s or retailer&rsquo;s list price
+      for the piece when new and are given for comparison only. Read the tag and
+      the dimensions before you bid; there is no inspection before the sale, which
+      is why section 8 gives you seven days after it.</p>
+
+    <h2 id="bidding">4. Bidding</h2>
+    <h3>A bid is a commitment</h3>
+    <p>When you place a bid you are offering to buy that lot at up to that price.
+      If you are the high bidder when the clock stops, the lot is yours and you
+      owe everything in section 5.</p>
+    <p>Bids cannot be withdrawn. Every bid is recorded permanently, with the time
+      it was placed and the paddle that placed it. If you mistype a bid, tell us
+      before the lot closes; we may cancel an obvious error at our discretion,
+      and we will not cancel a bid because you changed your mind.</p>
+
+    <h3>How the price moves</h3>
     <p>You enter the most you are willing to pay. The system bids only as much as
       it takes to keep you in front, and stops at your number. Nobody else can see
       your maximum &mdash; not other bidders, and not the office screen.</p>
@@ -103,108 +171,169 @@
     </table>
     <p>Bids are in whole dollars. If two bidders enter the same maximum, the one
       who entered it first holds the lot, at that amount. Raising your own maximum
-      while you are already leading does not raise the price.</p>
+      while you are already leading does not raise the price or move the clock.</p>
 
-    <h2>4. The two-minute rule</h2>
+    <h3>The two-minute rule</h3>
     <p>A bid placed inside the final two minutes moves the closing time to two
       minutes from that bid. Not two minutes added &mdash; two minutes from then.
       A lot ends when two full minutes pass with nobody willing to go higher.
-      There is no advantage to bidding at the last second.</p>
+      Our server&rsquo;s clock is the one that counts.</p>
 
-    <h2>5. Opening price, reserves and buy-it-now</h2>
-    <p>Every lot opens at one dollar.</p>
-    <p>Some lots carry a reserve &mdash; a minimum we will accept. If bidding ends
-      below it, the lot does not sell and nobody wins it. Where a lot has a
-      reserve, the lot page says so.</p>
+    <h3>Opening price, reserves and buy-it-now</h3>
+    <p>Every lot opens at one dollar. Most lots have no reserve. Where a lot does
+      carry one and bidding ends below it, the lot does not sell, nobody owes
+      anything, and its result reads &ldquo;reserve not met&rdquo;.</p>
     <p>Some lots carry a buy-it-now price. It stays available until somebody
-      bids, then it comes off permanently and the lot runs to the clock.</p>
+      bids, then it comes off permanently and the lot runs to the clock. Buying a
+      lot outright is a purchase on the same terms as winning it.</p>
 
-    <h2>6. Condition, and what the grade means</h2>
-    <p>Everything here arrived damaged, incomplete or returned. Each lot carries
-      three lines: what we <b>found</b>, what we <b>fixed</b>, and what is
-      <b>still</b> wrong. The third line is the one that matters &mdash; it is the
-      flaw you are buying on purpose.</p>
+    <h3>What is not allowed</h3>
+    <ul class="legal__list">
+      <li>Bidding with no intention of paying.</li>
+      <li>Bidding by script, bot or any automated tool.</li>
+      <li>Agreeing with another bidder to hold a price down, or bidding from more
+        than one paddle.</li>
+    </ul>
+    <p>The same rule binds us. We do not bid on our own lots, and we do not have
+      anyone bid on our behalf to move a price.</p>
+
+    <h2 id="price">5. What you pay</h2>
     <table class="legal__table">
-      <thead><tr><th scope="col">Grade</th><th scope="col">Means</th></tr></thead>
+      <thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>
       <tbody>
-        <tr><td>A</td><td>Functionally new. Nothing wrong we could find.</td></tr>
-        <tr><td>B</td><td>Repaired, and the repair leaves a trace you could point at.</td></tr>
-        <tr><td>C</td><td>Repaired, with a flaw that stays visible.</td></tr>
-        <tr><td>D</td><td>Parts or project. Sold as it sits, with no protection.</td></tr>
+        <tr><td>Hammer price</td><td>Your winning bid, or the buy-it-now price.</td></tr>
+        <tr><td>Buyer&rsquo;s premium</td><td><b>10%</b> of the hammer price, on every lot.</td></tr>
+        <tr><td>Sales tax</td><td><b>8.25%</b> of the hammer plus the premium.</td></tr>
+        <tr><td>Bench protection</td><td>Optional. 6% of the hammer, $8 minimum. See section 9.</td></tr>
       </tbody>
     </table>
-    <p>Lots are sold as described on the tag. Anything printed on the
-      &ldquo;still&rdquo; line is not a defect you can return the item for. You
-      bought that flaw knowingly, and it is reflected in what you paid.</p>
+    <p>On a $260 hammer that is $26.00 of premium and $23.60 of tax, so you pay
+      <b>$309.60</b>. The bid sheet works this out for your own maximum before you
+      confirm, and the invoice at settlement is the authority.</p>
+    <p>Tax is Texas sales tax at the Houston rate &mdash; 6.25% state, 1.00% City
+      of Houston, 1.00% Houston MTA &mdash; and is remitted to the Comptroller.
+      If you hold a valid Texas resale or exemption certificate, give it to us
+      before you pay; it cannot be applied to a sale after the fact.</p>
+    <p>There are no other charges for buying: no processing fee, no loading fee
+      and no fee to register.</p>
 
-    <h2 id="paying">7. Paying and collecting</h2>
-    <p>You have <b>four days</b> from the close of a lot to settle and collect it.</p>
-    <p>If you do not, or if you tell us you no longer want it, your claim ends and
-      the lot is listed again for someone else. We will not chase you for payment
-      &mdash; but the piece does not wait, and walking away has limits.</p>
-    <p>If you know you do not want a lot you have won, say so on your paddle page.
-      It goes back up immediately, which is better for both of us.</p>
-
-    <h3>Changing your mind</h3>
-    <p>Every buyer may walk away from <b>two</b> won lots. A walk-away is either
-      handing a lot back on your paddle page or letting its four days run out. The
-      lot is reposted either way.</p>
-    <p><b>Gold buyers earn more.</b> Every <b>five</b> lots you win and pay for adds
-      one more walk-away, and five paid lots makes you a gold buyer. Ten paid lots
-      means four walk-aways, fifteen means five, and so on. Your paddle page shows
-      how many you have left.</p>
-    <p>Once your walk-aways are used, you cannot hand back another lot. It needs
-      to be paid for and collected.</p>
-
-    <h3>When a paddle is suspended</h3>
-    <p>We suspend a paddle for non-payment of a winning bid when:</p>
+    <h2 id="paying">6. Paying and pickup</h2>
+    <p>You have <b>seven days</b> from the close of a lot to pay for it and
+      collect it. Your paddle page shows the deadline for every lot you have won.</p>
     <ul class="legal__list">
-      <li>you have <b>never paid for a lot</b> and you let a win run out its four
-        days without handing it back, or</li>
-      <li>you let a win run out after <b>using all your walk-aways</b>.</li>
+      <li><b>Payment is by card.</b> We do not take cash. The card must be yours,
+        or one you are authorised to use.</li>
+      <li><b>Pickup is in person, in Houston.</b> Bring your paddle number and a
+        photo ID. We do not ship.</li>
+      <li><b>Someone else can collect for you</b> if you give us their name
+        beforehand. They will need their own photo ID. Once we hand a lot to the
+        person you named, we have delivered it to you.</li>
+      <li><b>We load; you secure the load.</b> Bring help and a vehicle that fits
+        what you bought &mdash; dimensions are on the lot page where we have them,
+        so measure first. Damage in your vehicle, on the road or in your doorway
+        is yours.</li>
     </ul>
-    <p>A suspended paddle cannot bid or buy. You can still collect lots you have
-      already won. Contact us to have bidding restored. Handing a lot back on your
-      paddle page, while you have walk-aways left, never suspends anyone.</p>
-    <p>Collection is in person. Bring help and a vehicle that fits what you bought
-      &mdash; measure first, since dimensions are printed on every lot page. We
-      load; you secure the load.</p>
+    <p>The lot becomes yours, and the risk of loss passes to you, when it is paid
+      for and leaves our dock.</p>
 
-    <h2>8. Tax</h2>
-    <p>Texas sales tax is added at the Houston rate &mdash; 6.25% state, 1.00% City
-      of Houston, 1.00% Houston MTA, <b>8.25%</b> in total &mdash; and remitted to
-      the Comptroller. It is shown on the bid sheet before you commit. There is no
-      buyer&rsquo;s premium: the hammer price plus tax is what you pay.</p>
-    <p>If you hold a valid Texas resale or exemption certificate, give it to us
-      before settlement.</p>
+    <h2 id="default">7. If you do not complete a purchase</h2>
+    <p>Winning a lot is a commitment to pay for it and collect it. When that does
+      not happen the piece goes back into the auction, and there is a fee.</p>
+    <table class="legal__table">
+      <thead><tr><th scope="col">What happened</th><th scope="col">Fee</th></tr></thead>
+      <tbody>
+        <tr><td>You hand a won lot back on your paddle page before paying</td><td>Cancellation fee: <b>5%</b> of the hammer, <b>$1</b> minimum</td></tr>
+        <tr><td>The seven days run out without payment and pickup</td><td>Relist fee: <b>5%</b> of the hammer, <b>$1</b> minimum</td></tr>
+      </tbody>
+    </table>
+    <p>One lot carries one fee, never both. The fee goes on your paddle the moment
+      the lot is handed back or the window closes, and you authorise us to charge
+      it to the card on file. <b>A paddle with an unpaid fee cannot bid or buy</b>
+      until the fee is paid. Fees are owed whether or not the lot later sells to
+      someone else, and they reflect what a week of an unsold piece costs us in
+      handling, storage and relisting.</p>
+    <p>If you know you do not want a lot you have won, hand it back on your
+      paddle page straight away. The fee is the same, but the piece is back on
+      sale days sooner, and it keeps a missed pickup off your record.</p>
+    <p>We may waive a fee where the fault was ours or the circumstances warrant
+      it. Repeated cancellations or missed pickups may lead to suspension under
+      section 2, whether or not the fees were paid.</p>
 
-    <h2>9. Bench protection</h2>
-    <p class="legal__todo"><b>Not settled yet.</b> The coverage described on the
-      site &mdash; 6% of the hammer, $8 minimum, ninety days on the repair &mdash;
-      is placeholder text and has not been reviewed. Texas may treat a paid
-      coverage plan as a service contract with its own registration requirements.
-      Nothing here should be relied on until that is answered.</p>
+    <h2 id="returns">8. Returns and refunds</h2>
+    <p>You may return any <b>grade A, B or C</b> lot within <b>seven days</b> of
+      collecting it, for any reason, for a full refund.</p>
+    <h3>How to return a lot</h3>
+    <ul class="legal__list">
+      <li>Start the return on your paddle page inside the seven days and tell us
+        why. Starting it in time is what counts; bring the piece back promptly
+        afterwards.</li>
+      <li>Bring back the same piece, in the condition you collected it, to the
+        pickup dock. Returns are in person, like pickup.</li>
+      <li>We check it against its tag and photographs. If it passes, we refund
+        the hammer price, the buyer&rsquo;s premium, the sales tax and any bench
+        protection to the card you paid with. Your bank decides how quickly the
+        money appears.</li>
+    </ul>
+    <h3>What we will not take back</h3>
+    <ul class="legal__list">
+      <li><b>Grade D lots.</b> They are sold as parts or projects and every one is
+        a final sale.</li>
+      <li>A piece that has been damaged, stained, altered, or has lost parts since
+        pickup.</li>
+      <li>A piece that is not the one we sold you.</li>
+      <li>A return started after day seven.</li>
+    </ul>
+    <p>If we refuse a return we will say why, and the piece stays yours to take
+      home. A refused piece left with us for more than seven days is treated as
+      abandoned. Fees under section 7 are not refunded by a return. We may limit
+      or suspend the return privileges of a paddle that returns most of what it
+      wins.</p>
+    <p>If a lot is not what its listing said &mdash; the wrong piece, or a fault
+      the tag did not mention &mdash; tell us within the same seven days and we
+      will refund it in full, including grade D.</p>
 
-    <h2>10. Bidding on our own lots</h2>
-    <p>We do not bid on our own auctions, and we do not have anyone bid on our
-      behalf to move a price. Every bid on this site came from a bidder who wanted
-      the piece.</p>
+    <h2 id="protection">9. Bench protection</h2>
+    <p>Bench protection is optional cover on our repair, offered on grades A, B
+      and C when you bid. It costs 6% of the hammer price, $8 minimum, and runs
+      for <b>ninety days</b> from pickup.</p>
+    <p>It covers the fault we repaired if it comes back, mechanisms and electrical
+      work we serviced, and joinery we glued, doweled or re-drilled. If we cannot
+      put the same fault right a second time, you choose between a full refund
+      and an equal lot from an open pallet.</p>
+    <p>It does not cover anything printed on the &ldquo;still&rdquo; line of the
+      tag, damage or staining after pickup, normal wear, or a repair made by
+      anyone other than our bench. Grade D lots cannot be covered.</p>
 
-    <h2>11. When we can void a sale</h2>
-    <p>We may cancel a lot or void a result if the listing contained a material
-      error &mdash; the wrong item, a wrong grade, a wrong condition line &mdash; or
-      if the system did something it was not supposed to. If that happens you owe
-      nothing and we will say plainly what went wrong.</p>
+    <h2 id="void">10. When we cancel a sale</h2>
+    <p>We may withdraw a lot before it closes, or cancel a result after it has, if
+      the listing contained a material error &mdash; the wrong item, a wrong
+      grade, a wrong condition line &mdash; if the piece is damaged or cannot be
+      found before you collect it, or if the system did something it was not
+      supposed to. When that happens you owe nothing, anything you paid for that
+      lot is refunded in full, and we will say plainly what went wrong.</p>
 
-    <h2>12. Accounts</h2>
-    <p>One paddle per person. Keep your password to yourself; bids placed from your
-      account are treated as yours. We may suspend a paddle for non-payment of
-      winning bids (section 7), abuse of other bidders, or attempts to interfere with the auction.</p>
+    <h2 id="disputes">11. Questions, disputes and chargebacks</h2>
+    <p>Ask before you bid, not after:
+      <a href="mailto:auctions@hugheslivingco.com">auctions@hugheslivingco.com</a>.</p>
+    <p>If something is wrong with a sale, a charge or a fee, tell us within seven
+      days of it, with the lot number. We will look at the bid record, the tag
+      and the pickup record and answer you in writing.</p>
+    <p>Please contact us before disputing a charge with your card issuer. A
+      chargeback made without contacting us first, or while we are still looking
+      into the same matter, may lead to suspension of your paddle. This does not
+      limit any right your card issuer or the law gives you.</p>
 
-    <h2>13. Questions and disputes</h2>
-    <p>Ask before you bid, not after. <b>CONTACT_EMAIL</b>.</p>
-    <p class="legal__todo"><b>Not settled yet.</b> Governing law, venue and dispute
-      resolution have not been drafted. A lawyer should add them.</p>
+    <h2 id="general">12. Liability, governing law and changes</h2>
+    <p>Except as these terms say otherwise, lots are sold as they are, with the
+      faults the tag describes, and we make no promise that a piece is fit for
+      any particular purpose. If we are at fault, the most we owe you for any lot
+      is what you paid for it. Nothing in these terms takes away a right that
+      Texas or federal consumer law says cannot be waived.</p>
+    <p>These terms are governed by the laws of the State of Texas, and any
+      dispute that cannot be settled between us belongs in the courts of Harris
+      County, Texas.</p>
+    <p>We may change these terms. The date at the top changes when we do, and the
+      terms that apply to a lot are the ones posted when it closed.</p>
   </div>
 </section>
 </main>
@@ -213,7 +342,7 @@
   <div class="wrap">
     <div class="foot__grid">
       <div>
-        <a class="mark mark--foot" href="#top" aria-label="Hughes Living Auctions, back to top">
+        <a class="mark mark--foot" href="index.html" aria-label="Hughes Living Auctions, home">
           <img class="mark__logo" src="brand/logo-stacked.svg" width="3250" height="2075" alt="Hughes Living Co. Auctions">
         </a>
         <p class="foot__note">The repair bench behind Hughes Living Co. Pallets come in Tuesday, lots open Friday, everything closes Sunday night.</p>
@@ -221,17 +350,18 @@
       <div>
         <h2 class="foot__h">Auction</h2>
         <ul>
-          <li><a href="#lots">Open lots</a></li>
-          <li><a href="#closed">Closed results</a></li>
-          <li><a href="#tag">Grade rubric</a></li>
-          <li><a href="#bidding">Increments and rules</a></li>
+          <li><a href="index.html#lots">Open lots</a></li>
+          <li><a href="index.html#closed">Closed results</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#tag">Grade rubric</a></li>
+          <li><a href="index.html#bidding">Bidding, fees and pickup</a></li>
         </ul>
       </div>
       <div>
         <h2 class="foot__h">The shop</h2>
         <ul>
-          <li><a href="#bidding">Pickup and delivery</a></li>
-          <li><a href="#protection">Bench protection</a></li>
+          <li><a href="index.html#returns">Returns and bench protection</a></li>
+          <li><a href="terms.html">Terms of sale</a></li>
           <li><a href="https://hugheslivingco.com">Hughes Living Co. store</a></li>
           <li><a href="mailto:auctions@hugheslivingco.com">auctions@hugheslivingco.com</a></li>
         </ul>
@@ -242,25 +372,21 @@
       <span><a href="terms.html">Terms of sale</a> &middot; <a href="privacy.html">Privacy</a></span>
     </div>
     <p class="foot__legal">
-      <!-- TODO: replace LEGAL_ENTITY with the name on the Certificate of Formation,
-           and confirm the assumed-name filing is on record with the county clerk
-           and the Texas Secretary of State before the first sale. -->
-      Hughes Living Auctions and Hughes Living Co. are assumed names of
-      <b>LEGAL_ENTITY</b>, a Texas seller permitted by the Comptroller of Public
-      Accounts. Texas sales tax is collected on every lot at the Houston rate
-      &mdash; 6.25% state, 1.00% City of Houston, 1.00% Houston MTA &mdash; and
-      remitted to the Comptroller.
-      <!-- The permit NUMBER is deliberately not published. Texas issues sole
-           proprietors a taxpayer number built around the holder's SSN, and this
-           permit is in a personal name. Buyers do not need it; suppliers get it
-           on a resale certificate, privately. -->
+      <!-- TODO before the first sale: name the legal entity here and in terms.html
+           section 1 (the name the sales tax permit and assumed-name certificates
+           are filed under). The permit NUMBER is deliberately not published. -->
+      Hughes Living Auctions is the auction side of Hughes Living Co., a Houston,
+      Texas furniture seller holding a Texas sales tax permit. A 10% buyer&rsquo;s
+      premium is added to every hammer price. Texas sales tax is collected on the
+      hammer plus premium at the Houston rate &mdash; 6.25% state, 1.00% City of
+      Houston, 1.00% Houston MTA &mdash; and remitted to the Comptroller.
     </p>
   </div>
 </footer>
 
-<script src="config.js"></script>
-<script src="api.js"></script>
-<script src="auth.js?v=20261023"></script>
-<script src="legal.js"></script>
+<script src="config.js?v=20261220"></script>
+<script src="api.js?v=20261220"></script>
+<script src="auth.js?v=20261220"></script>
+<script src="legal.js?v=20261220"></script>
 </body>
 </html>

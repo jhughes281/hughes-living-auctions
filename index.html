@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600&family=Courier+Prime:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261023b">
+<link rel="stylesheet" href="styles.css?v=20261220">
 </head>
 <body>
 <a class="skip" href="#lots">Skip to the live lots</a>
@@ -35,9 +35,10 @@
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="#lots">Live lots</a>
+      <a href="#how">How it works</a>
       <a href="#tag">The tag</a>
-      <a href="#protection">Protection</a>
-      <a href="#bidding">Bidding &amp; pickup</a>
+      <a href="#bidding">Fees &amp; pickup</a>
+      <a href="#returns">Returns</a>
       <a href="#closed">Closed</a>
       <a href="paddle.html">Your paddle</a>
       <a href="staff.html" data-staff-only hidden>Office</a>
@@ -49,9 +50,10 @@
   </div>
   <div class="wrap"><div class="mobnav" id="mobnav">
     <a href="#lots">Live lots</a>
+    <a href="#how">How it works</a>
     <a href="#tag">The tag</a>
-    <a href="#protection">Protection</a>
-    <a href="#bidding">Bidding &amp; pickup</a>
+    <a href="#bidding">Fees &amp; pickup</a>
+    <a href="#returns">Returns</a>
     <a href="#closed">Closed</a>
     <a href="paddle.html">Your paddle</a>
     <a href="staff.html" data-staff-only hidden>Office</a>
@@ -101,12 +103,44 @@
     </div>
   </div>
 
+  <!-- WHAT TO EXPECT: the whole sale in four steps -->
+  <section class="band band--tight" id="how">
+    <div class="wrap">
+      <div class="band__head rise">
+        <h2 class="sect-title">How it works</h2>
+        <p class="lede">Four steps from the first bid to a piece in your living room, and a week to change your mind after that.</p>
+      </div>
+      <ol class="expect rise">
+        <li class="expect__step">
+          <span class="expect__no">01</span>
+          <h3>Bid and win</h3>
+          <p>Every lot opens at a dollar. Enter the most you would pay and we bid for you, one increment at a time, until the clock stops.</p>
+        </li>
+        <li class="expect__step">
+          <span class="expect__no">02</span>
+          <h3>Pay within seven days</h3>
+          <p>Hammer price, a 10% buyer&rsquo;s premium and sales tax. The bid sheet shows the full total before you commit.</p>
+        </li>
+        <li class="expect__step">
+          <span class="expect__no">03</span>
+          <h3>Pick up in Houston</h3>
+          <p>Collection is in person, inside the same seven days. Bring help and a vehicle that fits. We load, you strap.</p>
+        </li>
+        <li class="expect__step">
+          <span class="expect__no">04</span>
+          <h3>Seven-day returns</h3>
+          <p>Not happy once it is home? Bring a grade A, B or C lot back within seven days of pickup for a full refund.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <!-- LIVE LOTS -->
   <section class="band" id="lots">
     <div class="wrap">
       <div class="band__head rise">
         <h2 class="sect-title">Open lots</h2>
-        <p class="lede" id="lotsLede">Each lot opens at a dollar and closes on its own clock. Bid in the last two minutes and the clock pushes out two more.</p>
+        <p class="lede" id="lotsLede">Each lot opens at a dollar and closes on its own clock. Bid in the last two minutes and the clock resets to two.</p>
       </div>
 
       <p class="demo-note" id="demoNote" hidden>Demonstration build — there is no auction server behind this page, so bids stay in your browser and nobody else is bidding against you.</p>
@@ -168,28 +202,28 @@
           <table class="rubric">
             <caption>Grade rubric</caption>
             <thead>
-              <tr><th scope="col">Grade</th><th scope="col">What it means</th><th scope="col">Protection</th></tr>
+              <tr><th scope="col">Grade</th><th scope="col">What it means</th><th scope="col">Returns</th></tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row" class="g-a">A</th>
-                <td>Functionally new. Opened box, floor sample or a return that was never assembled. Nothing was repaired.</td>
-                <td>Available</td>
+                <td>Functionally new. Opened box, floor sample or a return that was never used. Nothing needed repair.</td>
+                <td>7 days</td>
               </tr>
               <tr>
                 <th scope="row">B</th>
-                <td>Repaired and sound. A trace of the fix may be findable if you look for it, and the tag says where.</td>
-                <td>Available</td>
+                <td>Repaired and sound. The repair leaves a trace you can find if you look for it, and the tag says where.</td>
+                <td>7 days</td>
               </tr>
               <tr>
                 <th scope="row" class="g-c">C</th>
-                <td>Repaired and sound, with a flaw you will see from across the room. Priced accordingly.</td>
-                <td>Available</td>
+                <td>Repaired and sound, with a flaw that stays visible. The tag says what you will see.</td>
+                <td>7 days</td>
               </tr>
               <tr>
                 <th scope="row">D</th>
                 <td>Parts or project. Sold exactly as it sits, usually incomplete. We will tell you what is missing.</td>
-                <td>Not offered</td>
+                <td>Final sale</td>
               </tr>
             </tbody>
           </table>
@@ -198,12 +232,38 @@
     </div>
   </section>
 
-  <!-- PROTECTION -->
-  <section class="band" id="protection">
+  <!-- RETURNS, then the optional cover that outlasts them -->
+  <section class="band" id="returns">
     <div class="wrap">
       <div class="band__head rise">
+        <h2 class="sect-title">Seven-day returns</h2>
+        <p class="lede">Every grade A, B and C lot can come back within seven days of pickup, for any reason, for a full refund. Here is the entire policy.</p>
+      </div>
+
+      <div class="cover rise">
+        <div class="cover__col cover__col--yes">
+          <h3>How a return works</h3>
+          <ul>
+            <li>Start it on your paddle page within seven days of collecting the lot, and tell us why. The reason helps the bench; it does not have to be a good one.</li>
+            <li>Bring the same piece back to the pickup dock in the condition you collected it.</li>
+            <li>We check it against the tag and its photographs while you wait.</li>
+            <li>You are refunded the hammer price, the buyer&rsquo;s premium, the tax and any bench protection, to the card you paid with.</li>
+          </ul>
+        </div>
+        <div class="cover__col cover__col--no">
+          <h3>What cannot come back</h3>
+          <ul>
+            <li>Grade D lots. Those are sold as parts and every one is a final sale.</li>
+            <li>A piece that is damaged, stained, altered or missing parts since pickup.</li>
+            <li>A piece that is not the one we sold you.</li>
+            <li>Anything after day seven. After that, bench protection is what covers a repair.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="band__head rise" id="protection" style="margin-top:4rem">
         <h2 class="sect-title">Bench protection</h2>
-        <p class="lede">Optional coverage you can add on the bid sheet for grades A through C. It covers our repair, for ninety days. Here is the entire policy.</p>
+        <p class="lede">Optional cover you can add on the bid sheet for grades A through C. It picks up where the return window ends and covers our repair for ninety days from pickup.</p>
       </div>
 
       <div class="cover rise">
@@ -229,39 +289,43 @@
         </div>
       </div>
 
-      <p class="price-note rise">Protection runs <b>6%</b> of the hammer price, <b>$8</b> minimum, added at checkout. On a $260 sectional that is $15.60. Decline it and nothing else about the lot changes &mdash; there is no second price.</p>
+      <p class="price-note rise">Protection runs <b>6%</b> of the hammer price, <b>$8</b> minimum, added at checkout. On a $260 hammer that is $15.60. Decline it and nothing else about the lot changes &mdash; there is no second price.</p>
     </div>
   </section>
 
-  <!-- BIDDING -->
+  <!-- BIDDING, FEES, PICKUP -->
   <section class="band band--raise" id="bidding">
     <div class="wrap">
       <div class="band__head rise">
-        <h2 class="sect-title">Bidding and pickup</h2>
-        <p class="lede">Proxy bidding, published increments, and a clock that will not let anyone steal a lot in the last three seconds.</p>
+        <h2 class="sect-title">Bidding, fees and pickup</h2>
+        <p class="lede">Proxy bidding, published increments, every fee on one table, and a clock that will not let anyone steal a lot in the last three seconds.</p>
       </div>
 
       <div class="mech">
         <div class="rules rise">
           <div class="rule">
+            <h3>A card on file before you bid</h3>
+            <p>Registering takes an email address, a phone number and a payment card. Nothing is charged until you win. The card is what makes a bid a commitment, for you and for the person bidding against you.</p>
+          </div>
+          <div class="rule">
             <h3>Bid your maximum, not your next step</h3>
-            <p>Enter the most you would pay. We bid the smallest amount needed to keep you in front, and stop at your number. Nobody sees your maximum, including us, until it is beaten.</p>
+            <p>Enter the most you would pay. We bid the smallest amount needed to keep you in front, and stop at your number. Nobody sees your maximum &mdash; not other bidders, and not the office screen.</p>
           </div>
           <div class="rule rule--flag">
             <h3>The two-minute rule</h3>
-            <p>Any bid inside the final two minutes pushes the close out by two more. A lot ends when two full minutes pass with nobody willing to go higher. Sniping does not work here.</p>
+            <p>Any bid inside the final two minutes resets the clock to two minutes. A lot ends when two full minutes pass with nobody willing to go higher. Sniping does not work here.</p>
           </div>
           <div class="rule">
             <h3>Buy it now until the first bid</h3>
             <p>Some lots carry a buy-it-now price. It stays live until somebody bids, then it comes off and the lot runs to the clock.</p>
           </div>
           <div class="rule">
-            <h3>Pay and pick up within four days</h3>
-            <p>You pay when you collect, within four days of the close. Miss that and the lot reposts. Bring help and a truck &mdash; we load, you strap. Local delivery is quoted per lot before you bid; ask on the lot page.</p>
+            <h3>Seven days to pay and pick up</h3>
+            <p>The window starts when the lot closes. Pickup is in person in Houston: bring your paddle number and a photo ID, or tell us who is collecting for you. Bring help and a truck &mdash; we load, you strap.</p>
           </div>
           <div class="rule">
-            <h3>Two chances to change your mind</h3>
-            <p>Hand back up to two won lots and we repost them. Every five lots you pay for earns another. New buyers who win and never pay or hand it back are suspended. <a href="terms.html#paying">The full rule</a>.</p>
+            <h3>Winning is a commitment</h3>
+            <p>Hand a won lot back, or let the seven days run out, and a fee of 5% of the hammer goes on your paddle and the lot goes back up. A paddle with an unpaid fee cannot bid. <a href="terms.html#default">The full rule</a>.</p>
           </div>
         </div>
 
@@ -279,15 +343,25 @@
             </tbody>
           </table>
           <table class="incr" style="margin-top:2.5rem">
-            <caption>The fine print, in full</caption>
+            <caption>Every fee, in full</caption>
             <tbody>
-              <tr><td>Buyer premium</td><td>None</td></tr>
-              <tr><td>Sales tax</td><td>8.25% on the hammer, collected at pickup. Houston rate.</td></tr>
-              <tr><td>Reserve prices</td><td>None. Every lot opens at $1</td></tr>
-              <tr><td>Pickup window</td><td>4 days from close</td></tr>
-              <tr><td>Walk-aways</td><td>2, plus 1 per 5 lots paid for</td></tr>
-              <tr><td>After that</td><td>The lot reposts</td></tr>
-              <tr><td>Returns</td><td>Only under bench protection</td></tr>
+              <tr><td>Opening bid</td><td>$1 on every lot</td></tr>
+              <tr><td>Buyer&rsquo;s premium</td><td>10% of the hammer</td></tr>
+              <tr><td>Sales tax</td><td>8.25% on hammer plus premium</td></tr>
+              <tr><td>Bench protection</td><td>Optional. 6%, $8 minimum</td></tr>
+              <tr><td>Pay and pick up</td><td>Within 7 days of the close</td></tr>
+              <tr><td>Handing a lot back</td><td>5% of the hammer, $1 minimum</td></tr>
+              <tr><td>Not collected in 7 days</td><td>5% of the hammer, $1 minimum</td></tr>
+              <tr><td>Returns</td><td>7 days from pickup, grades A&ndash;C</td></tr>
+            </tbody>
+          </table>
+          <table class="incr" style="margin-top:2.5rem">
+            <caption>What a $260 hammer costs</caption>
+            <tbody>
+              <tr><td>Hammer price</td><td>$260.00</td></tr>
+              <tr><td>Buyer&rsquo;s premium, 10%</td><td>$26.00</td></tr>
+              <tr><td>Sales tax, 8.25% of $286.00</td><td>$23.60</td></tr>
+              <tr><td><b>You pay</b></td><td><b>$309.60</b></td></tr>
             </tbody>
           </table>
         </div>
@@ -330,15 +404,16 @@
         <ul>
           <li><a href="#lots">Open lots</a></li>
           <li><a href="#closed">Closed results</a></li>
+          <li><a href="#how">How it works</a></li>
           <li><a href="#tag">Grade rubric</a></li>
-          <li><a href="#bidding">Increments and rules</a></li>
+          <li><a href="#bidding">Bidding, fees and pickup</a></li>
         </ul>
       </div>
       <div>
         <h2 class="foot__h">The shop</h2>
         <ul>
-          <li><a href="#bidding">Pickup and delivery</a></li>
-          <li><a href="#protection">Bench protection</a></li>
+          <li><a href="#returns">Returns and bench protection</a></li>
+          <li><a href="terms.html">Terms of sale</a></li>
           <li><a href="https://hugheslivingco.com">Hughes Living Co. store</a></li>
           <li><a href="mailto:auctions@hugheslivingco.com">auctions@hugheslivingco.com</a></li>
         </ul>
@@ -349,18 +424,14 @@
       <span><a href="terms.html">Terms of sale</a> &middot; <a href="privacy.html">Privacy</a></span>
     </div>
     <p class="foot__legal">
-      <!-- TODO: replace LEGAL_ENTITY with the name on the Certificate of Formation,
-           and confirm the assumed-name filing is on record with the county clerk
-           and the Texas Secretary of State before the first sale. -->
-      Hughes Living Auctions and Hughes Living Co. are assumed names of
-      <b>LEGAL_ENTITY</b>, a Texas seller permitted by the Comptroller of Public
-      Accounts. Texas sales tax is collected on every lot at the Houston rate
-      &mdash; 6.25% state, 1.00% City of Houston, 1.00% Houston MTA &mdash; and
-      remitted to the Comptroller.
-      <!-- The permit NUMBER is deliberately not published. Texas issues sole
-           proprietors a taxpayer number built around the holder's SSN, and this
-           permit is in a personal name. Buyers do not need it; suppliers get it
-           on a resale certificate, privately. -->
+      <!-- TODO before the first sale: name the legal entity here and in terms.html
+           section 1 (the name the sales tax permit and assumed-name certificates
+           are filed under). The permit NUMBER is deliberately not published. -->
+      Hughes Living Auctions is the auction side of Hughes Living Co., a Houston,
+      Texas furniture seller holding a Texas sales tax permit. A 10% buyer&rsquo;s
+      premium is added to every hammer price. Texas sales tax is collected on the
+      hammer plus premium at the Houston rate &mdash; 6.25% state, 1.00% City of
+      Houston, 1.00% Houston MTA &mdash; and remitted to the Comptroller.
     </p>
   </div>
 </footer>
@@ -388,10 +459,14 @@
     </div>
 
     <label class="opt" for="protect">
-      <input type="checkbox" id="protect" checked>
+      <input type="checkbox" id="protect">
       <span>Add bench protection &mdash; <b id="protectCost">$8.00</b>. Ninety days on the repair described on this tag.</span>
     </label>
 
+    <div class="sheet__tax">
+      <span>Buyer&rsquo;s premium <b id="premRate">10%</b></span>
+      <span id="sheetPrem">&mdash;</span>
+    </div>
     <div class="sheet__tax">
       <span>Sales tax <b id="taxRate">8.25%</b></span>
       <span id="sheetTax">&mdash;</span>
@@ -401,18 +476,19 @@
       <span>If you win at your maximum</span>
       <span id="sheetTotal">$0.00</span>
     </div>
-    <p class="sheet__fine">Tax is on the lot. The invoice at settlement is the
-      authority; this is the estimate, so nothing is a surprise at the counter.</p>
+    <p class="sheet__fine">Tax is on the hammer plus the premium. The invoice at
+      settlement is the authority; this is the estimate, so nothing is a surprise
+      at the counter.</p>
 
     <p class="sheet__err" id="sheetErr" role="alert"></p>
     <button class="btn btn--block" type="submit" id="sheetSubmit">Confirm bid</button>
-    <p class="sheet__fine">Bids are commitments. A bid placed in the final two minutes extends the clock by two minutes for everyone.</p>
+    <p class="sheet__fine">Bids are commitments. Handing back a lot you win costs 5% of the hammer. A bid in the final two minutes resets the clock to two minutes for everyone. <a href="terms.html">Terms of sale</a>.</p>
   </form>
 </dialog>
 
-<script src="config.js"></script>
-<script src="api.js"></script>
-<script src="auth.js?v=20261023"></script>
-<script src="app.js"></script>
+<script src="config.js?v=20261220"></script>
+<script src="api.js?v=20261220"></script>
+<script src="auth.js?v=20261220"></script>
+<script src="app.js?v=20261220"></script>
 </body>
 </html>

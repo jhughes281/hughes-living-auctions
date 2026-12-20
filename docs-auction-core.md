@@ -52,6 +52,11 @@ entirely — RLS is row-level only, which is the half that usually gets missed.
 | Two-minute rule | `place_bid`, extension is transactional with the bid |
 | Buy-it-now comes off at the first bid | `place_bid` sets `buy_now_cents` null |
 | Everything opens at a dollar | `lots.opening_cents` default 100 |
+| Buyer's premium, 10% of the hammer; tax on hammer plus premium | `buyer_premium_bps()`, `lot_total_cents()` (0014) |
+| Seven days to pay and collect | `settlement_days()` (0014) |
+| Handing back or not collecting: 5% of the hammer, $1 minimum | `relist_fee_cents()`, the `fees` table (0014) |
+| A paddle with an unpaid fee cannot bid or buy | trigger `bids_unpaid_fees` (0014) |
+| Returns within seven days of collection, grades A to C | `request_return()`, `return_days()` (0014) |
 
 ## Deliberate differences from the demo front end
 

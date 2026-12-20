@@ -24,9 +24,11 @@ select assert_eq((select sold from lots where lot_no = 900), true, 'lot 900 sold
 select assert_eq((select settle_by is not null from lots where lot_no = 900), true,
                  'a settlement deadline was set');
 select assert_eq(
-  (select date_trunc('day', settle_by) = date_trunc('day', now() + interval '4 days')
+  (select date_trunc('day', settle_by)
+            = date_trunc('day', now() + (settlement_days() || ' days')::interval)
      from lots where lot_no = 900),
   true, 'the deadline is settlement_days() out');
+select assert_eq(settlement_days(), 7, 'and that is seven days');
 
 \echo '== inside the window, nothing relists =='
 select assert_eq(relist_unsettled_lots(), 0, 'nothing is due yet');
@@ -49,6 +51,10 @@ end $$;
 select as_bidder('11111111-1111-1111-1111-111111111111');
 select assert_eq((decline_lot(900)->>'declined')::boolean, true, 'the winner declines');
 select assert_eq((decline_lot(900)->>'already')::boolean, true, 'declining twice is not an error');
+-- 0014: handing a lot back costs the cancellation fee. $200 max against no
+-- rival holds the lot at the $1 opening, so the fee is the $1 minimum.
+select assert_eq((select fees_due_cents from my_standing()), 100,
+                 'handing it back put a cancellation fee on the paddle');
 
 \echo '== a declined lot relists straight away, as a new lot =='
 select assert_eq(relist_unsettled_lots(), 1, 'one lot relisted');
@@ -86,6 +92,9 @@ select assert_eq(
 
 \echo '== relisting is not repeated on the next sweep =='
 select assert_eq(relist_unsettled_lots(), 0, 'the forfeited lot is not swept twice');
+select assert_eq(
+  (select count(*)::int from fees f join lots l on l.id = f.lot_id where l.lot_no = 900), 1,
+  'and the sweep did not add a second fee to a lot that was declined');
 
 \echo '== an expired window relists without anyone declining =='
 insert into lots (lot_no, category, title, grade, pallet, found, fixed, still,
@@ -105,6 +114,15 @@ update lots set settle_by = now() - interval '1 minute' where lot_no = 901;
 select assert_eq(relist_unsettled_lots(), 1, 'the expired lot relisted');
 select assert_eq((select declined_at is null from lots where lot_no = 901), true,
                  'nobody declined it — the window simply ran out');
+select assert_eq(
+  (select f.kind from fees f join lots l on l.id = f.lot_id where l.lot_no = 901), 'relist',
+  'the no-show carries a relist fee');
+
+-- The office clears both fees so the buyers above can bid in the suites that
+-- follow. Paying and waiving are tested properly in 07.
+update bidders set is_staff = true where id = '44444444-4444-4444-4444-444444444444';
+select as_bidder('44444444-4444-4444-4444-444444444444');
+select staff_close_fee(fee_id, false) from staff_fees();
 
 \echo '== settling stops the clock =='
 insert into lots (lot_no, category, title, grade, pallet, found, fixed, still,
