@@ -341,6 +341,26 @@
     });
   }
 
+  /* Every page shares this header. The lot list used to be the only page
+     that opened the phone menu, which left Terms, Privacy and the rest stuck. */
+  (function bindNav() {
+    var burger = document.getElementById('burger');
+    var mobnav = document.getElementById('mobnav');
+    if (!burger || !mobnav) return;
+    burger.addEventListener('click', function () {
+      var open = mobnav.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    mobnav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        mobnav.classList.remove('is-open');
+        burger.setAttribute('aria-expanded', 'false');
+        burger.setAttribute('aria-label', 'Open menu');
+      }
+    });
+  })();
+
   global.HLA_AUTH = {
     get session() { return session; },
     refresh: refresh,
