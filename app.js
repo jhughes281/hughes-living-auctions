@@ -622,6 +622,12 @@
     .then(function () {
       render();
       LOTS.forEach(paintLot);
+      /* Lots render after first paint, so a hash from another page would
+         otherwise land above the section it named. */
+      if (location.hash) {
+        var target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView();
+      }
       setInterval(tick, 1000);
       API.subscribe(onLotChange);
       if (API.name === 'demo') {
@@ -641,23 +647,6 @@
         '<h2 class="tag__title">The lots did not load.</h2>' +
         '<p class="tag__retail">' + esc(err.message || 'Try again in a moment.') + '</p></div></article>';
     });
-
-  /* ---------- mobile nav ---------- */
-  var burger = document.getElementById('burger');
-  var mobnav = document.getElementById('mobnav');
-  if (burger && mobnav) {
-    burger.addEventListener('click', function () {
-      var open = mobnav.classList.toggle('is-open');
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    });
-    mobnav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        mobnav.classList.remove('is-open');
-        burger.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
 
   /* ---------- one quiet reveal ---------- */
   if (window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

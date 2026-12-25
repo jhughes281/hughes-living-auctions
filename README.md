@@ -149,6 +149,8 @@ what makes the rest of the listing believable.
   collect, whose window runs out tonight. Hidden from bidders and refused by the
   database, not just by the page.
 - `terms.html` / `privacy.html` — what a bidder agrees to, and what is kept
+- `robots.txt` / `sitemap.xml` — crawl rules and the public page list for
+  `https://hugheslivingauctions.com/`
 - `auth.js` — sign in, register, change and reset a password. Injects its own
   dialogs so all six pages share one, rather than six copies drifting apart.
 - `api.js` — the seam. Three interchangeable backends (`demo`, `local`,
@@ -202,16 +204,13 @@ What genuinely stands between this and a first sale:
 
 **Needs a person, not code**
 
-- `LEGAL_ENTITY` in the footer of every page, and in `terms.html`. The sales tax
-  permit is issued to a personal name with the business name "Hughes Furniture",
-  which is neither name the site trades under.
-- `CONTACT_EMAIL` — `auctions@hugheslivingco.com` does not exist yet.
-- Pickup address and hours. Nowhere on the site.
-- Bench protection terms. 6% of the hammer, $8 minimum, ninety days is invented
-  text, and Texas may treat a paid coverage plan as a service contract with its
-  own registration requirements.
-- A lawyer over `terms.html` and `privacy.html`. Both are drafts that describe
-  the real system accurately; neither has been reviewed.
+- Pickup hours. The site names Houston, TX and says the exact pickup address
+  is provided on the winning invoice.
+- Bench protection terms. 6% of the hammer, $8 minimum, ninety days is the
+  published coverage, and Texas may treat a paid coverage plan as a service
+  contract with its own registration requirements.
+- A lawyer over `terms.html` and `privacy.html`. Both describe the real system;
+  neither has been reviewed.
 - Photographs of the flaws. Every lot page still says the flaw is not pictured,
   because it is not. The gallery is built and waiting.
 

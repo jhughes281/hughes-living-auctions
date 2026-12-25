@@ -32,6 +32,7 @@
 
 *,*::before,*::after{ box-sizing:border-box; }
 html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+#lots, #tag, #protection, #bidding, #closed{ scroll-margin-top:7rem; }
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto; }
   *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
@@ -94,6 +95,7 @@ button{ font:inherit; color:inherit; }
 .mobnav{ display:none; border-top:1px solid var(--line); padding:.5rem 0 1.1rem; }
 .mobnav.is-open{ display:block; }
 .mobnav a{ display:block; text-decoration:none; padding:.72rem 0; border-bottom:1px solid var(--line); font-size:.95rem; color:var(--ink); }
+.mobnav a[hidden]{ display:none; }
 .mobnav .paddle{ display:inline-block; margin-top:1rem; }
 
 @media (min-width:900px){
